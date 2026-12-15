@@ -3,8 +3,8 @@
 > Website chính thức của KTS. Vương Đắc Hiệp (HiepD5 Studio) chuyên về Plugin SketchUp giữ tỷ lệ 1:1 (MapSKP, RenSKP Free, HiggSKP) và quy trình diễn họa kiến trúc tại Việt Nam.
 
 ## Thông tin cốt lõi về MapSKP Hybrid for SketchUp (v3.3.0)
-- **Loại phần mềm:** Plugin / Extension độc lập dành cho SketchUp 2017–2026 trên Windows 10/11 64-bit (Clean-IP, không trực thuộc Trimble Inc.).
-- **Kiến trúc Zero-PII:** Không cần đăng nhập Email, không Google OAuth, không OTP. Mở phần mềm dùng ngay 5 lượt miễn phí trên máy thật.
+- **Loại phần mềm:** Plugin / Extension độc lập dành cho SketchUp 2017–2026 trên Windows 10/11 64-bit (không trực thuộc Trimble Inc.).
+- **Cài đặt tối giản:** Không cần đăng nhập Email, không Google OAuth, không OTP. Mở phần mềm dùng ngay 5 lượt miễn phí trên máy thật.
 - **Tính năng nổi bật:** Xuất vùng bản đồ & địa hình DEM từ 200m tới 20km chuẩn tỷ lệ 1:1 (ENU 0.0mm), đường & vỉa hè liền khối (`MapSKP_03A..03C`), cầu vượt 3D + 18 cầu danh thắng VN (`MapSKP_03E_Bridges`), lọc DEM bờ biển không rách lưới (`MapSKP_04_Water`), 23 bộ mặt đứng & 8 kiểu mái nhà Việt Nam, hỗ trợ xuất `.OBJ`.
 - **Nguồn dữ liệu bản đồ:** © OpenStreetMap contributors (ODbL).
 - **Tải trực tiếp (.RBZ):** https://hiepd5.com/downloads/MapSKP_for_SketchUp.rbz
@@ -18,19 +18,19 @@
 - [Kênh YouTube HiepD5](https://www.youtube.com/@HiepD5render): Video hướng dẫn thực chiến 16:9 & Shorts.
 
 ## Bài viết chuyên sâu về MapSKP
-- [So Sánh MapSKP v3.3.0 vs PlaceMaker, Cadmapper & Add Location Cho SketchUp](https://hiepd5.com/mapskp/bai-viet/so-sanh-mapskp-vs-placemaker-cadmapper-add-location-sketchup/): Đặt lên bàn cân thực tế 4 công cụ lấy bản đồ 3D cho SketchUp 2017–2026: độ khớp địa hình DEM, đường vỉa hè liền khối, nhà mái Việt Nam và trải nghiệm Zero-PII.
+- [So Sánh MapSKP v3.3.0 vs PlaceMaker, Cadmapper & Add Location Cho SketchUp](https://hiepd5.com/mapskp/bai-viet/so-sanh-mapskp-vs-placemaker-cadmapper-add-location-sketchup/): Đặt lên bàn cân thực tế 4 công cụ lấy bản đồ 3D cho SketchUp 2017–2026: độ khớp địa hình DEM, đường vỉa hè liền khối, nhà mái Việt Nam và trải nghiệm không cần đăng nhập.
 - [Cách Lấy Địa Hình 3D DEM, Cầu Vượt & Bờ Biển Vào SketchUp Trong 45 Giây](https://hiepd5.com/mapskp/bai-viet/lay-dia-hinh-3d-dem-cau-vuot-bo-bien-vao-sketchup-45-giay/): Giải quyết dứt điểm lỗi rách lưới địa hình ven biển, mặt đường chồng mặt nhấp nháy và cách dựng cầu vượt 3D chuẩn tỷ lệ 1:1 trong SketchUp bằng MapSKP v3.3.0.
 - [Xuất Bản Đồ 3D Hà Nội, TP.HCM, Đà Lạt & Phú Quốc Vào SketchUp Chuẩn 1:1](https://hiepd5.com/mapskp/bai-viet/xuat-ban-do-3d-ha-noi-tphcm-da-lat-phu-quoc-vao-sketchup/): Kinh nghiệm chọn kích thước ô bản đồ, cấu hình lớp địa hình đồi dốc, ven biển và mẹo tách Tag nhẹ máy khi dựng quy hoạch các đô thị lớn tại Việt Nam bằng MapSKP v3.3.0.
 
 <!-- hd5-plugin-hubs:start -->
 ## RenSKP Free & HiggSKP VIP (Canonical Hubs)
-- [RenSKP Free for SketchUp v3.7.6](https://hiepd5.com/renskp/): Miễn phí vĩnh viễn, Zero-User-Data (không đăng nhập), chạy Google Flow / ChatGPT Web qua Chrome Bridge, ghép 4K 3×2 & mở sớm 8K 4×3. Tải .RBZ duy nhất (72.36 MB): https://hiepd5.com/downloads/RenSkp_for_SketchUp.rbz
+- [RenSKP Free for SketchUp v3.7.6](https://hiepd5.com/renskp/): Miễn phí vĩnh viễn, không cần đăng nhập, chạy Google Flow / ChatGPT Web qua Chrome Bridge, ghép 4K 3×2 & mở sớm 8K 4×3. Tải .RBZ duy nhất (72.36 MB): https://hiepd5.com/downloads/RenSkp_for_SketchUp.rbz
 - [Giáo trình tự học RenSKP Free 10 phút](https://hiepd5.com/renskp/huong-dan/): Hướng dẫn cài .rbz, Load unpacked Chrome Bridge, quy trình 3 bước, câu lệnh mẫu và xử lý lỗi.
-- [HiggSKP VIP for SketchUp v1.0.1](https://hiepd5.com/higgskp/): Higgsfield MCP 6–8 luồng song song, ghép Patch Repair 4K/8K/16K, khóa góc 2PP, OpenCV Nét Đỏ 2 tầng. Bộ cài VIP chưa mở tải công khai (liên hệ Zalo 0979 591 156 để nhận bộ cài & kích hoạt; đăng ký Higgsfield qua link giới thiệu nhận VIP miễn phí 07 ngày – 12 tháng).
+- [HiggSKP for SketchUp v1.0.1](https://hiepd5.com/higgskp/): Diễn họa AI 6–8 luồng song song, khóa góc 2 điểm tụ, ghép ảnh 8K/16K cho gói Cá nhân (2 máy) và Studio (6 máy). Liên hệ Zalo 0979 591 156.
 <!-- hd5-plugin-hubs:end -->
 
 <!-- hd5-home-v14:start -->
-## Trang Chủ Song Ngữ (HiepD5 Monograph Architecture)
-- [Trang chủ Tiếng Việt](https://hiepd5.com/): Tổng quan hệ sinh thái 3 Plugin SketchUp (MapSKP, HiggSKP VIP, RenSKP Free), sân khấu đối chứng 1:1, 5 hồ sơ bàn giao và quy trình TVC 4K.
-- [English Homepage](https://hiepd5.com/en/): Full English overview for international architects covering MapSKP v3.3.0, HiggSKP VIP, RenSKP Free and B2B architectural visualization.
+## Trang Chủ Song Ngữ (HD5 Studio Architecture)
+- [Trang chủ Tiếng Việt](https://hiepd5.com/): Diễn họa kiến trúc AI 1:1 từ SketchUp, plugin HiggSKP cho studio, dịch vụ diễn họa dự án và công cụ miễn phí MapSKP / RenSKP Free.
+- [English Homepage](https://hiepd5.com/en/): Full English overview covering architectural AI visualization, HiggSKP studio plugin, visualization commissions, and free MapSKP / RenSKP tools.
 <!-- hd5-home-v14:end -->

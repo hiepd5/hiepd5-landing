@@ -17,6 +17,7 @@
   <meta name="twitter:title" content="Giáo trình tự học RenSKP Free v3.7.6 từ A–Z (10 phút)" />
   <meta name="twitter:description" content="Hướng dẫn tự học RenSKP Free v3.7.6 cho người mới: cài file .rbz, gắn Chrome Bridge, render ảnh Bước 1–2–3, câu lệnh mẫu và xử lý lỗi." />
   <meta name="twitter:image" content="https://hiepd5.com/proof/real-03-oval-4k.webp" />
+  <link rel="stylesheet" href="/home-v14/hd5-light.css" />
   <link rel="stylesheet" href="/renskp/assets/renskp.css" />
   <script type="application/ld+json">
 {
@@ -116,60 +117,31 @@
 }
   </script>
 </head>
-<body>
-  <header id="hdNav" class="hd-nav-wrap">
-    <div class="hd-nav-in">
-      <div class="hd-brand-cluster">
-        <a class="hd-brand" href="/"><span class="hd-mark" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="12" height="12" stroke="#d4b982" stroke-width="1.6"/><circle cx="8" cy="8" r="2.2" fill="#d4b982"/></svg></span><span>HIỆPD5<span class="brand-sub"> · HD5 STUDIO</span></span></a>
-        <span class="hd-sep" aria-hidden="true">/</span>
-        <a class="hd-prod-pill" href="/renskp/" aria-label="Trang chính RenSKP Free">
-          <span class="fb-dot fb-dot--renskp" aria-hidden="true"></span>
-          <img src="/renskp/assets/renskp_icon_128.webp" alt="Logo RenSKP Free for SketchUp" width="20" height="20" />
-          <span>RenSKP Free</span>
-          <span class="hd-prod-ver">v3.7.6</span>
-        </a>
-      </div>
-      <nav class="hd-nav-links" aria-label="Điều hướng RenSKP Free">
-        <a href="/renskp/">Tổng quan</a> <a class="is-active" aria-current="page" href="/renskp/huong-dan/">Giáo trình 10 phút</a>
-        <span class="hd-eco-sep" aria-hidden="true"></span> <a class="hd-eco-chip" href="/mapskp/"><span class="fb-dot fb-dot--mapskp" aria-hidden="true"></span><span>MapSKP</span></a> <a class="hd-eco-chip" href="/higgskp/"><span class="fb-dot fb-dot--higgskp" aria-hidden="true"></span><span>HiggSKP VIP</span></a>
-      </nav>
-      <div class="hd-nav-act">
-        <div class="bgm-ctl">
-          <button type="button" id="hdBgmBtn" class="bgm-pill" aria-pressed="false" title="Nhạc nền không gian">
-            <span class="bgm-eq" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="bgm-lbl">Nhạc nền</span>
-          </button>
-          <button type="button" id="hdBgmNext" class="bgm-next" aria-label="Đổi bản nhạc">01/02</button>
+<body class="hd5-subpage">
+  <header id="hdNav" class="hd5-nav nav--on-light">
+    <div class="hd5-nav-in">
+      <a class="hd5-brand" href="/"><span class="hd5-mark" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="12" height="12" stroke="currentColor" stroke-width="1.6"/><circle cx="8" cy="8" r="2.1" fill="currentColor"/></svg></span><span>HIỆPD5 · STUDIO</span></a>
+      <div class="hd5-nav-right">
+        <nav class="hd5-nav-links" aria-label="Điều hướng chính"><a href="/du-an/" data-text-roll="1"><span class="tr-wrap"><span class="tr-a">Tác phẩm</span><span class="tr-b" aria-hidden="true">Tác phẩm</span></span></a> <a href="/higgskp/" data-text-roll="1"><span class="tr-wrap"><span class="tr-a">HiggSKP</span><span class="tr-b" aria-hidden="true">HiggSKP</span></span></a> <a href="/dich-vu/" data-text-roll="1"><span class="tr-wrap"><span class="tr-a">Diễn họa</span><span class="tr-b" aria-hidden="true">Diễn họa</span></span></a></nav>
+        <div class="hd5-nav-desktop-act">
+          <a class="hd5-lang" href="/en/" hreflang="en">EN</a>
+          <a class="hd5-nav-cta" href="https://zalo.me/0979591156" target="_blank" rel="noopener noreferrer" data-hd5-signal="nav_zalo" data-text-roll="1"><span class="tr-wrap"><span class="tr-a">Liên hệ</span><span class="tr-b" aria-hidden="true">Liên hệ</span></span></a>
         </div>
-        <a class="pill-zalo" href="https://zalo.me/0979591156" target="_blank" rel="noopener noreferrer"><span>Zalo<span class="zalo-sub"> Kỹ thuật</span> →</span></a>
-        <button type="button" id="hdBurger" class="burger" aria-expanded="false" aria-controls="hdDrawer" aria-label="Mở menu điều hướng">
-          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2 5h14M2 9h14M2 13h14" stroke="#f5f3ee" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <button type="button" id="hdBurger" class="hd5-burger" aria-expanded="false" aria-controls="hdDrawer" aria-label="Menu">
+          <span>MENU</span><span class="hd5-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
         </button>
       </div>
     </div>
   </header>
-  <nav id="hdDrawer" class="mob-drawer" aria-label="Điều hướng di động RenSKP Free">
-    <p class="mob-group-lbl">Trong mục RenSKP Free</p>
-    <a href="/renskp/">Tổng quan</a><a class="is-active" aria-current="page" href="/renskp/huong-dan/">Giáo trình 10 phút</a>
-    <p class="mob-group-lbl">Hệ sinh thái HiepD5.com</p>
-    <a href="/mapskp/"><span class="fb-dot fb-dot--mapskp" aria-hidden="true"></span><span>MapSKP v3.3.0 — Bản đồ &amp; Địa hình 1:1</span></a><a class="is-active" href="/renskp/"><span class="fb-dot fb-dot--renskp" aria-hidden="true"></span><span>RenSKP Free — Diễn họa AI miễn phí</span></a><a href="/higgskp/"><span class="fb-dot fb-dot--higgskp" aria-hidden="true"></span><span>HiggSKP VIP — 8K/16K Higgsfield MCP</span></a><a href="/workflow/"><span>Workflow Video 4K thực chiến</span></a><a href="/blog/"><span>Blog kiến trúc &amp; SEO</span></a><a href="/plugins/"><span>Tổng hợp 3 Plugin SketchUp</span></a><a href="/"><span>Trang chủ HiepD5.com</span></a>
+  <nav id="hdDrawer" class="hd5-drawer" aria-label="Menu di động">
+    <a href="/du-an/"><span>Tác phẩm</span><span aria-hidden="true">→</span></a><a href="/higgskp/"><span>HiggSKP</span><span aria-hidden="true">→</span></a><a href="/dich-vu/"><span>Diễn họa</span><span aria-hidden="true">→</span></a><a href="/mapskp/"><span>MapSKP (Miễn phí)</span><span aria-hidden="true">→</span></a><a class="is-active" aria-current="page" href="/renskp/"><span>RenSKP Free</span><span aria-hidden="true">→</span></a><a href="/blog/"><span>Blog</span><span aria-hidden="true">→</span></a>
+    <a href="/en/" hreflang="en"><span>English (EN)</span><span>EN</span></a>
+    <a class="hd5-drawer-cta" href="https://zalo.me/0979591156" target="_blank" rel="noopener noreferrer" data-hd5-signal="drawer_zalo">Zalo 0979 591 156 →</a>
   </nav>
   <main class="sheet-main">
-    <aside class="sheet-index" aria-label="Mục lục tờ bản vẽ">
-      <p class="sheet-index-title">Danh mục tờ bản vẽ</p>
-      <a href="#lo-trinh-nhanh"><span>G-00</span>Lộ trình 10 phút</a>
-      <a href="#chuan-bi"><span>G-01</span>Chuẩn bị máy</a>
-      <a href="#cai-dat"><span>G-02</span>Cài .RBZ</a>
-      <a href="#chrome-bridge"><span>G-03</span>Chrome Bridge</a>
-      <a href="#anh-dau-tien"><span>G-04</span>Ảnh đầu tiên</a>
-      <a href="#cau-lenh-mau"><span>G-05</span>Câu lệnh mẫu</a>
-      <a href="#xu-ly-loi"><span>G-06</span>Xử lý lỗi</a>
-      <a href="#cap-nhat"><span>G-07</span>Cập nhật</a>
-      <a href="#video-hoc"><span>G-08</span>Video &amp; Bước tiếp</a>
-    </aside>
     <div class="wrap">
       <section class="hero-sheet dotgrid" id="lo-trinh-nhanh">
-        <p class="eyebrow"><span class="sheet-no">G-00</span>Giáo trình tự học cho người mới · Không cần đăng nhập</p>
+        <p class="eyebrow">Giáo trình tự học · Không cần đăng nhập</p>
         <h1>Học RenSKP Free từng bước: từ cài đặt đến ảnh 4K đầu tiên</h1>
         <p class="lead">Làm theo đúng thứ tự bên dưới và tích vào từng ô kiểm tra. Toàn bộ tiến độ học chỉ lưu trên trình duyệt tại máy bạn, không gửi dữ liệu ra ngoài.</p>
         <div class="guide-quick">
@@ -192,10 +164,10 @@
       </section>
 
       <section class="sheet-sec" id="chuan-bi">
-        <p class="eyebrow"><span class="sheet-no">G-01</span>Chuẩn bị trước khi bắt đầu</p>
+        <p class="eyebrow">Chuẩn bị trước khi bắt đầu</p>
         <h2>Kiểm tra cấu hình &amp; tài khoản AI cá nhân</h2>
         <div class="paper-card">
-          <div class="spec-table-wrap" style="border-color:rgba(15,23,42,0.2);background:rgba(255,255,255,0.8);">
+          <div class="spec-table-wrap">
             <table class="spec-table">
               <thead>
                 <tr><th>Hạng mục</th><th>Yêu cầu chuẩn để chạy mượt</th></tr>
@@ -226,7 +198,7 @@
         </div>
 
         <section class="sheet-sec" id="cai-dat">
-          <p class="eyebrow"><span class="sheet-no">G-02</span>Chặng 1 (~3 phút)</p>
+          <p class="eyebrow">Chặng 1 (~3 phút)</p>
           <h2>Tải và cài đặt tệp .RBZ vào SketchUp</h2>
           <div class="paper-card">
             <div style="display:flex;flex-direction:column;gap:10px;">
@@ -239,7 +211,7 @@
         </section>
 
         <section class="sheet-sec" id="chrome-bridge">
-          <p class="eyebrow"><span class="sheet-no">G-03</span>Chặng 2 (~3 phút)</p>
+          <p class="eyebrow">Chặng 2 (~3 phút)</p>
           <h2>Gắn tiện ích RenSkp Chrome Bridge</h2>
           <div class="paper-card">
             <div style="display:flex;flex-direction:column;gap:10px;">
@@ -252,7 +224,7 @@
         </section>
 
         <section class="sheet-sec" id="anh-dau-tien">
-          <p class="eyebrow"><span class="sheet-no">G-04</span>Chặng 3 (~4 phút)</p>
+          <p class="eyebrow">Chặng 3 (~4 phút)</p>
           <h2>Render bức ảnh 4K đầu tiên (Bước 1 → 2 → 3)</h2>
           <div class="paper-card">
             <div style="display:flex;flex-direction:column;gap:10px;">
@@ -267,7 +239,7 @@
       </div>
 
       <section class="sheet-sec" id="cau-lenh-mau">
-        <p class="eyebrow"><span class="sheet-no">G-05</span>Thư viện câu lệnh bổ sung nhanh</p>
+        <p class="eyebrow">Thư viện câu lệnh bổ sung nhanh</p>
         <h2>Mẫu mô tả copy dán trực tiếp vào ô Bước 1/Bước 2</h2>
         <p class="muted" style="margin-bottom:12px;">Vì <strong>Master Prompt khóa nét 1:1</strong> đã được ẩn và tự động ghép trước mỗi lệnh gửi đi, bạn chỉ cần gõ hoặc copy các đoạn mô tả ngắn dưới đây:</p>
         <div class="paper-card" style="display:flex;flex-direction:column;gap:10px;">
@@ -291,10 +263,10 @@
       </section>
 
       <section class="sheet-sec" id="xu-ly-loi">
-        <p class="eyebrow"><span class="sheet-no">G-06</span>Bảng xử lý sự cố thường gặp</p>
+        <p class="eyebrow">Bảng xử lý sự cố thường gặp</p>
         <h2>Khi gặp lỗi — tự kiểm tra trong 30 giây</h2>
         <div class="paper-card">
-          <div class="spec-table-wrap" style="border-color:rgba(15,23,42,0.2);background:rgba(255,255,255,0.85);">
+          <div class="spec-table-wrap">
             <table class="spec-table">
               <thead>
                 <tr><th>Hiện tượng gặp phải</th><th>Cách khắc phục ngay</th></tr>
@@ -327,7 +299,7 @@
       </section>
 
       <section class="sheet-sec" id="cap-nhat">
-        <p class="eyebrow"><span class="sheet-no">G-07</span>Nâng cấp phiên bản mới</p>
+        <p class="eyebrow">Nâng cấp phiên bản mới</p>
         <h2>Cách cập nhật nhanh (không mất dự án cũ)</h2>
         <div class="card">
           <p class="muted">Khi có phiên bản mới, plugin hiện banner thông báo ở góc trên. Bạn chỉ cần bấm <strong>⬆️ Cập nhật ngay</strong> (gói vá nhẹ ~1.94 MB, giữ nguyên toàn bộ thư mục <code>Projects/</code> và Preset đã lưu). Bản cũ sẽ tự đóng khi có bản cập nhật bắt buộc; sau khi cập nhật xong hãy <strong>tắt hẳn SketchUp rồi mở lại 1 lần</strong> để nạp lõi mới.</p>
@@ -335,46 +307,52 @@
       </section>
 
       <section class="sheet-sec" id="video-hoc">
-        <p class="eyebrow"><span class="sheet-no">G-08</span>Video minh họa &amp; Bước nâng cấp tiếp theo</p>
+        <p class="eyebrow">Video minh họa &amp; Bước tiếp theo</p>
         <h2>Xem lại toàn bộ quy trình qua video</h2>
         <div class="yt-wrap">
           <button type="button" class="yt-lite" data-yt-id="rQ5jp_e9Z44" data-yt-title="Hướng dẫn RenSKP Free cho SketchUp từ A đến Z">
             <img src="/proof/real-03-oval-4k.webp" alt="Video hướng dẫn thực hành RenSKP Free trên SketchUp" width="1280" height="720" loading="lazy" />
             <span class="yt-overlay">
               <span class="yt-play" aria-hidden="true">▶</span>
-              <span class="yt-caption">Bấm để phát video hướng dẫn đầy đủ (youtube-nocookie)</span>
+              <span class="yt-caption">Bấm để phát video hướng dẫn đầy đủ</span>
             </span>
           </button>
         </div>
         <div class="cta-banner" style="margin-top:20px;">
           <div>
-            <h2>Đã thành thạo RenSKP Free và muốn chạy nhanh hơn với 6–8 luồng + 16K?</h2>
-            <p class="muted">Khám phá HiggSKP VIP kết nối Higgsfield MCP đa luồng và hỗ trợ 1-1 qua nhóm Zalo riêng.</p>
+            <h2>Đã thành thạo RenSKP Free và muốn chạy 6–8 luồng + 8K/16K?</h2>
+            <p class="muted">Khám phá HiggSKP cho cá nhân (2 máy) và studio (6 máy), hỗ trợ kỹ thuật trực tiếp qua Zalo.</p>
           </div>
           <div class="cta-row" style="margin:0;">
-            <a class="btn btn-primary" href="/higgskp/">Xem HiggSKP VIP →</a>
+            <a class="btn btn-primary" href="/higgskp/">Xem HiggSKP →</a>
             <a class="btn btn-secondary" href="https://zalo.me/0979591156" target="_blank" rel="noopener noreferrer">Hỏi Zalo 0979 591 156</a>
           </div>
         </div>
       </section>
     </div>
   </main>
-  <footer class="m2-colophon" aria-label="Pháp lý Việt Nam 2026 và Bản quyền">
-    <div class="m2-foot-wrap">
-      <div class="m2-foot-cols">
-        <div><div class="hd-brand" style="margin-bottom:10px;"><span class="hd-mark" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="12" height="12" stroke="#d4b982" stroke-width="1.6"/><circle cx="8" cy="8" r="2.2" fill="#d4b982"/></svg></span><span>HIỆPD5 · HiepD5 Studio</span></div><p style="margin:0 0 8px;">Xưởng nghiên cứu thực hành kiến trúc và bộ 3 Plugin SketchUp giữ hình học 1:1 của KTS. Vương Đắc Hiệp.</p><p style="margin:0;">Zalo kỹ thuật: <a href="tel:0979591156">0979 591 156</a> · Email: <a href="mailto:support@hiepd5.com">support@hiepd5.com</a></p></div>
-        <div>
-          <h3 class="m2-foot-h">Bộ 3 Plugin SketchUp</h3>
-          <ul class="m2-foot-list"><li><a href='/mapskp/'>MapSKP v3.3.0 (Bản đồ &amp; DEM 1:1)</a></li><li><a href='/renskp/'>RenSKP Free (Miễn phí vĩnh viễn)</a></li><li><a href='/renskp/huong-dan/'>Giáo trình RenSKP Free 10 phút</a></li><li><a href='/higgskp/'>HiggSKP VIP (8K/16K Đa luồng)</a></li></ul>
+  <footer class="hd5-footer" aria-label="Thông tin liên hệ và pháp lý">
+    <div class="wrap">
+      <div class="hd5-foot-frame">
+        <div class="hd5-foot-top">
+          <p class="hd5-foot-lead">HD5 Studio · KTS. Vương Đắc Hiệp</p>
+          <div class="hd5-foot-contacts">
+            <a href="https://zalo.me/0979591156" target="_blank" rel="noopener noreferrer" data-hd5-signal="foot_zalo">Zalo 0979 591 156</a>
+            <a href="mailto:support@hiepd5.com" data-hd5-signal="foot_email">support@hiepd5.com</a>
+            <a href="https://www.youtube.com/@HiepD5render" target="_blank" rel="noopener noreferrer" data-hd5-signal="foot_youtube">YouTube</a>
+            <a href="https://www.facebook.com/groups/9524388777642550" target="_blank" rel="noopener noreferrer" data-hd5-signal="foot_fb">Facebook</a>
+          </div>
         </div>
-        <div>
-          <h3 class="m2-foot-h">Quy trình &amp; Nghiên cứu</h3>
-          <ul class="m2-foot-list"><li><a href='/'>Trang chủ Monograph M2-V3</a></li><li><a href='/plugins/'>So sánh 3 Plugin SketchUp</a></li><li><a href='/workflow/'>Workflow Video 4K Thực chiến</a></li><li><a href='/blog/'>Blog &amp; Kỹ thuật Render AI</a></li></ul>
+        <div class="hd5-foot-mid">
+          <div class="hd5-foot-tools">
+            <span>Công cụ miễn phí:</span>
+            <a href="/mapskp/">MapSKP</a><span>·</span>
+            <a href="/renskp/">RenSKP Free</a><span>·</span>
+            <a href="/blog/">Blog</a>
+          </div>
+          
         </div>
-        <div><h3 class='m2-foot-h'>Pháp lý &amp; Dữ liệu mở</h3><p style='margin:0 0 10px;'>Tuân thủ Luật BVDLCN <code>91/2025/QH15</code>: website tĩnh không lưu trữ hồ sơ người dùng, không OAuth và không cài cookie theo dõi ngầm.</p><ul class='m2-foot-list'><li><a href='/llms.txt'>Tệp chuẩn AI Search (/llms.txt)</a></li></ul></div>
-      </div>
-      <div class="m2-legal-box">
-        <div><strong>Nguồn mở &amp; Clean-IP:</strong> Dữ liệu bản đồ mở: © OpenStreetMap contributors (ODbL) · RenSKP Free, MapSKP và HiggSKP là công cụ độc lập do KTS. Vương Đắc Hiệp (HiepD5 Studio) phát triển, không phải sản phẩm chính thức và không liên kết thương hiệu với Trimble Inc. (SketchUp®), Google LLC hoặc Higgsfield.</div>
+        <p class="hd5-foot-legal">Dữ liệu cá nhân xử lý theo Luật BVDLCN 91/2025/QH15. SketchUp là thương hiệu của Trimble Inc.; HD5 Studio không liên kết với Trimble. Dữ liệu nền bản đồ: © OpenStreetMap contributors (ODbL).</p>
       </div>
     </div>
   </footer>
@@ -537,6 +515,9 @@
   }
 })();
 </script>
-  <script src="/home-v14/bgm-sync.js" defer></script>
+  <script src="/home-v14/vendor/gsap.min.js" defer></script>
+  <script src="/home-v14/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="/home-v14/vendor/lenis.min.js" defer></script>
+  <script src="/home-v14/hd5-motion.js" defer></script>
 </body>
 </html>

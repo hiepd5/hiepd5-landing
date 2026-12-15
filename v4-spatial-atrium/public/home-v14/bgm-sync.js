@@ -1,4 +1,4 @@
-/* HiepD5.com Architectural BGM (A1-SafeAuto) + Sequential Hero Cinema Reel + Nav Drawer */
+/* HiepD5.com Architectural BGM (Default-Off User Toggle) + Sequential Hero Cinema Reel */
 (function(){
   'use strict';
   var MUTE_KEY='hd5_bgm_muted_v1';
@@ -7,13 +7,12 @@
     {id:'01',src:'/home-v14/media/bgm-01-spatial-cinema.mp3',title:'Spatial Cinema · Cello & Piano'},
     {id:'02',src:'/home-v14/media/bgm-02-felt-piano.mp3',title:'Monograph · Felt Piano'}
   ];
-  var TARGET_VOL=0.18, FADE_MS=2200;
+  var TARGET_VOL=0.18, FADE_MS=1600;
 
-  /* 1. Sticky nav + mobile drawer (unified across pages using #hdNav/#hdBurger/#hdDrawer) */
-  var nav=document.getElementById('hdNav'),burger=document.getElementById('hdBurger'),drawer=document.getElementById('hdDrawer');
-  function onScr(){if(nav){nav.classList.toggle('is-scrolled',window.scrollY>24);}}
-  if(nav){window.addEventListener('scroll',onScr,{passive:true});onScr();}
-  if(burger&&drawer){
+  /* 1. Fallback drawer guard if hd5-motion.js is not loaded */
+  var burger=document.getElementById('hdBurger'),drawer=document.getElementById('hdDrawer');
+  if(burger&&drawer&&burger.getAttribute('data-drawer-bound')!=='1'){
+    burger.setAttribute('data-drawer-bound','1');
     burger.addEventListener('click',function(){
       var op=drawer.classList.toggle('is-open');
       burger.setAttribute('aria-expanded',op?'true':'false');
@@ -23,9 +22,9 @@
     });
   }
 
-  /* 2. Cross-page Ambient BGM Controller (A1-SafeAuto) */
-  var btn=document.getElementById('hdBgmBtn'),nextBtn=document.getElementById('hdBgmNext');
-  var audio=null,curIdx=0,isPlaying=false,fadeRaf=0,extPaused=false,unlocked=false;
+  /* 2. Hero BGM Controller (Off by default until explicit user toggle) */
+  var btn=document.getElementById('hdBgmBtn');
+  var audio=null,curIdx=0,isPlaying=false,fadeRaf=0,extPaused=false;
 
   function isMutedPref(){try{return localStorage.getItem(MUTE_KEY)==='1';}catch(e){return false;}}
   function setMutedPref(v){try{if(v){localStorage.setItem(MUTE_KEY,'1');}else{localStorage.removeItem(MUTE_KEY);}}catch(e){}}
@@ -41,21 +40,12 @@
     }catch(e){}
   }
 
-  function updateUI(waitingAuto){
+  function updateUI(){
     var tr=TRACKS[curIdx]||TRACKS[0];
     if(btn){
       btn.classList.toggle('is-playing',isPlaying);
-      btn.classList.toggle('is-waiting',!!waitingAuto&&!isPlaying&&!isMutedPref());
       btn.setAttribute('aria-pressed',isPlaying?'true':'false');
-      btn.setAttribute('title',(isPlaying?'Tạm dừng nhạc: ':'Bật nhạc nền không gian: ')+tr.title);
-      var lbl=btn.querySelector('.bgm-lbl');
-      if(lbl){
-        lbl.textContent=isPlaying?'Nhạc nền':(waitingAuto&&!isMutedPref()?'Nhạc: Bấm / Chạm':'Bật nhạc');
-      }
-    }
-    if(nextBtn){
-      nextBtn.textContent=tr.id+'/0'+TRACKS.length;
-      nextBtn.setAttribute('title','Đổi bài ('+tr.title+')');
+      btn.setAttribute('title',(isPlaying?'Tạm dừng âm thanh: ':'Bật âm thanh nền: ')+tr.title);
     }
   }
 
@@ -104,75 +94,40 @@
     var pr=el.play();
     if(pr&&pr.then){
       pr.then(function(){
-        isPlaying=true;unlocked=true;extPaused=false;
-        updateUI(false);
+        isPlaying=true;extPaused=false;
+        updateUI();
         fadeTo(TARGET_VOL,typeof fadeMs==='number'?fadeMs:FADE_MS);
         saveSess();
       }).catch(function(){
         isPlaying=false;
-        updateUI(true);
+        updateUI();
       });
     }
   }
 
   function stopBgm(byUserMute){
     if(byUserMute){setMutedPref(true);}
-    if(!audio){isPlaying=false;updateUI(false);saveSess();return;}
+    if(!audio){isPlaying=false;updateUI();saveSess();return;}
     isPlaying=false;
-    updateUI(false);
+    updateUI();
     fadeTo(0,280,function(){if(!isPlaying){try{audio.pause();}catch(e){}}saveSess();});
-  }
-
-  function isExcludedTarget(t){
-    if(!t||!t.closest)return false;
-    return !!t.closest('#hdBgmBtn,#hdBgmNext,.yt-lite,video,.hero-chapters,[target="_blank"],.lang-sw');
-  }
-
-  function armFirstGesture(){
-    var handler=function(ev){
-      if(unlocked||isMutedPref()||isPlaying)return;
-      if(ev&&ev.type!=='keydown'&&isExcludedTarget(ev.target))return;
-      unlocked=true;
-      removeListeners();
-      var s=readSess();
-      var resumeT=(typeof s.time==='number'&&s.track===curIdx)?s.time:0;
-      startBgm(resumeT,FADE_MS);
-    };
-    function removeListeners(){
-      window.removeEventListener('pointerdown',handler,true);
-      window.removeEventListener('touchstart',handler,true);
-      window.removeEventListener('keydown',handler,true);
-    }
-    window.addEventListener('pointerdown',handler,{capture:true,passive:true});
-    window.addEventListener('touchstart',handler,{capture:true,passive:true});
-    window.addEventListener('keydown',handler,{capture:true,passive:true});
   }
 
   if(btn){
     var sess=readSess();
     if(typeof sess.track==='number'&&TRACKS[sess.track]){curIdx=sess.track;}
-    updateUI(!isMutedPref());
+    updateUI();
     btn.addEventListener('click',function(){
       if(isPlaying){
         stopBgm(true);
       }else{
         setMutedPref(false);
-        unlocked=true;
         var s=readSess();
-        startBgm(typeof s.time==='number'&&s.track===curIdx?s.time:0,900);
+        startBgm(typeof s.time==='number'&&s.track===curIdx?s.time:0,800);
       }
     });
-    if(nextBtn){
-      nextBtn.addEventListener('click',function(){
-        curIdx=(curIdx+1)%TRACKS.length;
-        setMutedPref(false);
-        unlocked=true;
-        saveSess();
-        startBgm(0,700);
-      });
-    }
     document.addEventListener('click',function(e){
-      if(e.target&&e.target.closest&&e.target.closest('.yt-lite')){
+      if(e.target&&e.target.closest&&e.target.closest('.yt-lite,.reel-play-btn')){
         if(isPlaying){extPaused=true;stopBgm(false);}
       }
     },true);
@@ -182,19 +137,13 @@
       }else if(extPaused&&!isMutedPref()){
         extPaused=false;
         var s=readSess();
-        startBgm(typeof s.time==='number'?s.time:0,1000);
+        startBgm(typeof s.time==='number'?s.time:0,900);
       }
     });
     window.addEventListener('pagehide',saveSess);
-
-    if(!isMutedPref()){
-      armFirstGesture();
+    if(!isMutedPref()&&sess.playing&&(typeof sess.ts==='number'&&(Date.now()-sess.ts)<180000)){
       window.addEventListener('load',function(){
-        if(isMutedPref()||isPlaying)return;
-        var s=readSess();
-        var recent=(typeof s.ts==='number'&&(Date.now()-s.ts)<180000);
-        if(s.playing&&recent){startBgm(s.time||0,900);}
-        else if(!recent){startBgm(0,FADE_MS);}
+        startBgm(sess.time||0,900);
       },{once:true});
     }
   }
@@ -215,16 +164,16 @@
   }
   if(!reel.length){return;}
 
-  var chBar=document.getElementById('heroChapters'),chBtns=chBar?chBar.querySelectorAll('.chap-btn[data-idx]'):[],pauseBtn=document.getElementById('heroPauseBtn');
+  var chBar=document.getElementById('heroChapters'),chBtns=chBar?chBar.querySelectorAll('.chap-btn[data-idx],.chap-dash[data-idx]'):[],pauseBtn=document.getElementById('heroPauseBtn');
   var idx=0,activeEl=vidA,standbyEl=vidB||null,paused=false,preloadedNext=-1,advancing=false;
 
   function setChapUI(activeIdx,pct){
     chBtns.forEach(function(b){
       var bi=Number(b.getAttribute('data-idx')||0),act=(bi===activeIdx);
       b.classList.toggle('is-active',act);
-      b.setAttribute('aria-pressed',act?'true':'false');
+      if(b.tagName==='BUTTON'){b.setAttribute('aria-pressed',act?'true':'false');}
       var fill=b.querySelector('.chap-fill');
-      if(fill){fill.style.width=(act?Math.max(4,Math.min(100,pct||4)):0)+'%';}
+      if(fill){fill.style.width=(act?Math.max(4,Math.min(100,pct||4)):(bi<activeIdx?100:0))+'%';}
     });
   }
 
@@ -315,14 +264,6 @@
     vidB.addEventListener('ended',handleEnded);
   }
 
-  chBtns.forEach(function(b){
-    b.addEventListener('click',function(){
-      paused=false;
-      if(pauseBtn){pauseBtn.textContent='⏸';pauseBtn.setAttribute('aria-pressed','false');}
-      playScene(Number(b.getAttribute('data-idx')||0));
-    });
-  });
-
   if(pauseBtn){
     pauseBtn.addEventListener('click',function(){
       paused=!paused;
@@ -334,6 +275,6 @@
   }
 
   window.addEventListener('load',function(){
-    setTimeout(function(){playScene(0);},550);
+    setTimeout(function(){playScene(0);},520);
   },{once:true});
 })();

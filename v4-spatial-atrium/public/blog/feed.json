@@ -2,7 +2,7 @@
   "site_origin": "https://hiepd5.com",
   "blog_url": "https://hiepd5.com/blog/",
   "plugins_url": "https://hiepd5.com/plugins/",
-  "workflow_url": "https://hiepd5.com/workflow/",
+  "projects_url": "https://hiepd5.com/du-an/",
   "count": 4,
   "posts": [
     {
@@ -29,7 +29,7 @@
     },
     {
       "slug": "renskp-for-sketchup-workflow-render-ai-0-dong",
-      "title": "RenSKP for SketchUp: Mẹo Render AI 0đ Credit Giữ Đúng Nét Từ File Clay",
+      "title": "RenSKP for SketchUp: Mẹo Render AI Miễn Phí Credit Giữ Đúng Nét Từ File Clay",
       "url": "https://hiepd5.com/blog/renskp-for-sketchup-workflow-render-ai-0-dong/",
       "path": "/blog/renskp-for-sketchup-workflow-render-ai-0-dong/",
       "stream": "renskp_donate",

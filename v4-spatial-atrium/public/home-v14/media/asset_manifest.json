@@ -91,28 +91,28 @@
       "kb": 86.59
     },
     "plate-01.webp": {
-      "source": "custom",
-      "width": 900,
-      "height": 1200,
-      "kb": 97.36
+      "source": "fallback",
+      "width": 810,
+      "height": 1080,
+      "kb": 81.48
     },
     "plate-02.webp": {
-      "source": "custom",
-      "width": 900,
-      "height": 1200,
-      "kb": 113.57
+      "source": "fallback",
+      "width": 810,
+      "height": 1080,
+      "kb": 94.97
     },
     "plate-03.webp": {
-      "source": "custom",
-      "width": 900,
-      "height": 1200,
-      "kb": 99.6
+      "source": "fallback",
+      "width": 810,
+      "height": 1080,
+      "kb": 84.4
     },
     "plate-04.webp": {
-      "source": "custom",
-      "width": 900,
-      "height": 1200,
-      "kb": 106.99
+      "source": "fallback",
+      "width": 810,
+      "height": 1080,
+      "kb": 84.35
     },
     "plate-05.webp": {
       "source": "custom",
@@ -120,11 +120,59 @@
       "height": 1200,
       "kb": 93.56
     },
+    "showcase-hotel.webp": {
+      "source": "fallback",
+      "width": 1200,
+      "height": 675,
+      "kb": 100.05
+    },
+    "showcase-commercial.webp": {
+      "source": "fallback",
+      "width": 1200,
+      "height": 675,
+      "kb": 95.77
+    },
     "kts-portrait.webp": {
       "source": "fallback",
       "width": 800,
       "height": 1000,
       "kb": 15.12
+    },
+    "reel-01-poster.webp": {
+      "source": "fallback",
+      "width": 1280,
+      "height": 720,
+      "kb": 91.43
+    },
+    "reel-02-poster.webp": {
+      "source": "fallback",
+      "width": 1280,
+      "height": 720,
+      "kb": 90.47
+    },
+    "reel-03-poster.webp": {
+      "source": "fallback",
+      "width": 1280,
+      "height": 720,
+      "kb": 86.53
+    },
+    "reel-04-poster.webp": {
+      "source": "fallback",
+      "width": 1280,
+      "height": 720,
+      "kb": 91.16
+    },
+    "mist-01.webp": {
+      "source": "fallback",
+      "width": 2400,
+      "height": 700,
+      "kb": 19.15
+    },
+    "mist-02.webp": {
+      "source": "fallback",
+      "width": 2400,
+      "height": 700,
+      "kb": 23.45
     }
   },
   "hero_has_video": true,

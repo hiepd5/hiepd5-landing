@@ -10,45 +10,49 @@
 @font-face { font-family: 'Be Vietnam Pro'; font-style: normal; font-weight: 600; font-display: swap; src: url('/home-v14/fonts/be-vietnam-pro-600-vietnamese.woff2') format('woff2'); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
 @font-face { font-family: 'Be Vietnam Pro'; font-style: normal; font-weight: 600; font-display: swap; src: url('/home-v14/fonts/be-vietnam-pro-600-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Be Vietnam Pro'; font-style: normal; font-weight: 600; font-display: swap; src: url('/home-v14/fonts/be-vietnam-pro-600-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-/* MapSKP SEO Hub CSS — M2-V3 85/15 Brand House (Warm Paper + Cartographic Cobalt & Terrain Emerald) */
+@font-face { font-family: 'Newsreader'; font-style: normal; font-weight: 400; font-display: swap; src: url('/home-v14/fonts/newsreader-vietnamese-400-normal.woff2') format('woff2'); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: 'Newsreader'; font-style: normal; font-weight: 400; font-display: swap; src: url('/home-v14/fonts/newsreader-latin-400-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Newsreader'; font-style: italic; font-weight: 400; font-display: swap; src: url('/home-v14/fonts/newsreader-vietnamese-400-italic.woff2') format('woff2'); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: 'Newsreader'; font-style: italic; font-weight: 400; font-display: swap; src: url('/home-v14/fonts/newsreader-latin-400-italic.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+/* MapSKP Light Editorial Theme — Warm Stone + Cartographic Cobalt */
 :root {
-  --color-bg: #f5f3ee;
-  --color-surface: #ffffff;
-  --color-surface-raised: #ebe6dc;
-  --color-border: #dfd9ce;
-  --color-border-strong: #c8c0b0;
-  --color-text: #111215;
-  --color-text-muted: #4e5058;
-  --color-text-subtle: #686a73;
-  --color-accent: #2563eb;
-  --color-accent-hover: #1d4ed8;
+  --color-bg: #EDE6D6;
+  --color-surface: #F6F2EA;
+  --color-surface-raised: #E4DCCB;
+  --color-border: rgba(42, 39, 37, 0.14);
+  --color-border-strong: rgba(42, 39, 37, 0.28);
+  --color-text: #2A2725;
+  --color-text-muted: #57524C;
+  --color-text-subtle: #686259;
+  --color-accent: #2563EB;
+  --color-accent-hover: #1D4ED8;
   --color-accent-soft: rgba(37, 99, 235, 0.10);
-  --color-on-accent: #ffffff;
-  --t-sky: #2563eb;
-  --t-gold: #8a6421;
-  --t-amber: #c2410c;
-  --t-violet: #15803d;
-  --t-slate: #2c2e35;
-  --map-green: #15803d;
-  --map-yellow: #d4b982;
-  --map-red: #dc2626;
+  --color-on-accent: #FFFFFF;
+  --t-sky: #2563EB;
+  --t-gold: #7A5B2B;
+  --t-amber: #B45309;
+  --t-violet: #15803D;
+  --t-slate: #2A2725;
+  --map-green: #15803D;
+  --map-yellow: #A8834A;
+  --map-red: #DC2626;
   --c-bg: var(--color-bg);
-  --c-surface: #ffffff;
-  --c-paper: #ffffff;
-  --c-paper-ink: #111215;
+  --c-surface: var(--color-surface);
+  --c-paper: var(--color-surface);
+  --c-paper-ink: var(--color-text);
   --c-ink: var(--color-text);
   --c-muted: var(--color-text-muted);
   --c-line: var(--color-border);
   --c-line-strong: var(--color-border-strong);
   --c-accent: var(--color-accent);
   --c-accent-2: var(--map-green);
-  --c-on-accent: #ffffff;
-  --c-mono-bg: #ebe6dc;
-  --radius-card: 16px;
+  --c-on-accent: #FFFFFF;
+  --c-mono-bg: #E4DCCB;
+  --radius-card: 14px;
   --radius-inner: 10px;
   --radius-btn: 999px;
-  --max-w: 1080px;
-  --max-chrome: 1200px;
+  --max-w: 1120px;
+  --max-chrome: 1240px;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -61,9 +65,17 @@ body {
   font-size: 16px;
   -webkit-font-smoothing: antialiased;
 }
-h1, h2, h3 {
-  font-family: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;
+h1, h2 {
+  font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+}
+h3 {
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
   font-weight: 600;
+  color: var(--color-text);
 }
 a { color: var(--color-accent); text-decoration: none; }
 a:hover { color: var(--color-accent-hover); text-decoration: underline; }
@@ -85,7 +97,7 @@ code {
   margin: 0 0 8px;
   font-size: 13px;
   font-weight: 600;
-  color: var(--color-accent);
+  color: var(--t-gold);
 }
 .promo-badge {
   display: inline-flex;
@@ -149,17 +161,18 @@ h3 { font-size: 18px; font-weight: 600; line-height: 1.35; margin: 0 0 6px; colo
 .btn:hover { text-decoration: none; transform: translateY(-1px); }
 .btn:active { transform: scale(0.98); }
 .btn-primary {
-  background: var(--color-accent);
-  color: var(--color-on-accent);
-  box-shadow: 0 10px 24px rgba(37, 99, 235, 0.20);
+  background: #181715;
+  color: #F6F2EA;
+  border-color: #181715;
+  box-shadow: none;
 }
-.btn-primary:hover { background: var(--color-accent-hover); color: var(--color-on-accent); }
+.btn-primary:hover { background: #2D2A27; color: #F6F2EA; }
 .btn-secondary {
   background: var(--color-surface);
   border-color: var(--color-border-strong);
   color: var(--color-text);
 }
-.btn-secondary:hover { background: var(--color-surface-raised); border-color: var(--color-accent); color: var(--color-accent); }
+.btn-secondary:hover { background: var(--color-surface-raised); border-color: #181715; color: #181715; }
 .btn-sm { min-height: 40px; padding: 0 16px; font-size: 13.5px; }
 .micro-link {
   display: inline-block;
@@ -183,6 +196,7 @@ h3 { font-size: 18px; font-weight: 600; line-height: 1.35; margin: 0 0 6px; colo
 .hero-sheet {
   padding: 30px;
   width: min(var(--max-w), calc(100% - 32px));
+  overflow-x: clip;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
   box-shadow: 0 18px 44px rgba(17, 18, 21, 0.05);
@@ -198,12 +212,13 @@ h3 { font-size: 18px; font-weight: 600; line-height: 1.35; margin: 0 0 6px; colo
 /* Split Hero */
 .hero-split {
   display: grid;
-  grid-template-columns: 1.12fr 1fr;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
   gap: 36px;
   align-items: start;
 }
+.hero-split > *, .bento-grid > *, .grid-3 > *, .stage-bottom > *, .hero-stats > * { min-width: 0; }
 @media (max-width: 900px) {
-  .hero-split { grid-template-columns: 1fr; gap: 24px; }
+  .hero-split { grid-template-columns: minmax(0, 1fr); gap: 24px; }
 }
 .hairline { border: 0; border-top: 1px solid var(--color-border); margin: 18px 0; }
 .hero-stats {
@@ -1390,6 +1405,7 @@ table.spec-table th.is-hl { color: var(--c-accent); }
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  max-width: 100%;
   padding: 11px 14px;
   border: 1px solid var(--c-line-strong);
   border-radius: 6px;
@@ -1404,8 +1420,11 @@ table.spec-table th.is-hl { color: var(--c-accent); }
   color: inherit;
   font-size: 13.5px;
   line-height: 1.5;
-  flex: 1;
-  min-width: 200px;
+  flex: 1 1 200px;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-all;
 }
 .copy-btn {
   padding: 6px 12px;
@@ -1562,3 +1581,16 @@ table.spec-table th.is-hl { color: var(--c-accent); }
 @media (min-width: 1360px) and (max-width: 1499px) {
   .sheet-index { left: 10px; width: 132px; padding: 8px; }
 }
+
+/* Light V15 Overrides & Button Hygiene */
+a.btn, a.btn:visited, .paper-card a.btn, .paper-card a.btn:visited { text-decoration: none; }
+a.btn-primary, a.btn-primary:visited, .btn-primary {
+  background: #181715; color: #F6F2EA; border-color: #181715; box-shadow: none;
+}
+a.btn-primary:hover, .btn-primary:hover { background: #2D2A27; color: #F6F2EA; }
+a.btn-secondary, a.btn-secondary:visited, .btn-secondary {
+  background: var(--color-surface); color: var(--color-text); border-color: var(--color-border-strong);
+}
+a.btn-secondary:hover, .btn-secondary:hover { background: #FFFFFF; color: var(--color-text); border-color: var(--color-text); }
+.micro-link { color: var(--t-gold); }
+.micro-link:hover { color: #181715; }

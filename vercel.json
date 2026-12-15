@@ -31,6 +31,16 @@
       "source": "/plugins/renskp-free/",
       "destination": "/renskp/",
       "statusCode": 301
+    },
+    {
+      "source": "/workflow",
+      "destination": "/du-an/",
+      "statusCode": 301
+    },
+    {
+      "source": "/workflow/",
+      "destination": "/du-an/",
+      "statusCode": 301
     }
   ],
   "headers": [
