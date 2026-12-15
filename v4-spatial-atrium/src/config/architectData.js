@@ -1,19 +1,59 @@
-import { COMMERCIAL_CONFIG, OWNER_INFO, PRODUCT_SHOWCASE } from './siteContent';
+import {
+  COMMERCIAL_CONFIG,
+  JOURNEY_CONTENT,
+  JOURNEY_SETTINGS,
+  OWNER_INFO,
+  PRODUCT_SHOWCASE,
+  WIRING_SLOTS,
+} from './siteContent';
 
-export { COMMERCIAL_CONFIG };
+export { COMMERCIAL_CONFIG, WIRING_SLOTS };
 
-export function recordBetaSignal(signalKey = 'ecosystem_click') {
+export function recordBetaSignal(signalKey = 'ecosystem_click', extra = {}) {
   if (typeof window === 'undefined') return 0;
+  let count = 0;
   try {
     const raw = window.localStorage.getItem('hd5_beta_telemetry') || '{}';
     const parsed = JSON.parse(raw);
     parsed[signalKey] = (parsed[signalKey] || 0) + 1;
     parsed.updatedAt = new Date().toISOString();
     window.localStorage.setItem('hd5_beta_telemetry', JSON.stringify(parsed));
-    return parsed[signalKey];
+    count = parsed[signalKey];
   } catch {
-    return 0;
+    count = 0;
   }
+
+  // [NGĂN 05] Auto-dispatch to Google Analytics 4 or Webhook when configured by Sếp
+  try {
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', signalKey, { count, ...extra });
+    }
+    const hookUrl = WIRING_SLOTS?.telemetry?.telemetryWebhookUrl?.trim?.();
+    if (hookUrl) {
+      const payload = JSON.stringify({
+        event: signalKey,
+        count,
+        href: window.location?.href || '',
+        ts: new Date().toISOString(),
+        ...extra,
+      });
+      if (typeof window.navigator?.sendBeacon === 'function') {
+        const blob = new window.Blob([payload], { type: 'application/json' });
+        window.navigator.sendBeacon(hookUrl, blob);
+      } else if (typeof window.fetch === 'function') {
+        window.fetch(hookUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: payload,
+          keepalive: true,
+        }).catch(() => {});
+      }
+    }
+  } catch {
+    // non-blocking telemetry
+  }
+
+  return count;
 }
 
 export function detectInitialLang() {
@@ -42,11 +82,11 @@ export function detectInitialLang() {
 }
 
 const V6_PALETTE = {
-  bg: '#0a0a0b',
-  primary: '#ff7a59',
-  secondary: '#f5f5f7',
-  aurora: '#161618',
-  rim: '#ff7a59',
+  bg: '#f7faff',
+  primary: '#0078d4',
+  secondary: '#0f172a',
+  aurora: '#e8f3ff',
+  rim: '#0284c7',
 };
 const PALETTES = [V6_PALETTE, V6_PALETTE, V6_PALETTE, V6_PALETTE, V6_PALETTE];
 
@@ -63,7 +103,10 @@ const MODELS = {
 const V6_COPY = {
   vi: {
     nav: {
-      plugins: 'Plugin SketchUp',
+      renderSkp: 'Render SKP',
+      mapSkp: 'MapSKP',
+      about: 'Tôi Là Ai',
+      plugins: '2 Plugin SU',
       gallery: 'Ảnh sản phẩm',
       projects: 'Đối chứng 1:1',
       ecosystem: 'Liên kết',
@@ -71,9 +114,9 @@ const V6_COPY = {
       top: 'Lên đầu trang',
     },
     hero: {
-      lines: ['Kiến trúc.', 'Đa chiều.'],
-      sub: 'KTS. Vương Đắc Hiệp — Hệ sinh thái Plugin SketchUp, Thiết kế & Diễn họa AI.',
-      primary: 'Xem Plugin SketchUp',
+      lines: ['Hệ sinh thái.', 'SketchUp 2026.'],
+      sub: 'KTS. Vương Đắc Hiệp — Bộ đôi Plugin thực chiến Render SKP & MapSKP cho Kiến trúc sư.',
+      primary: 'Khám phá Render SKP & MapSKP',
       secondary: 'Đối chứng ảnh 1:1',
     },
     chapterCopy: [
@@ -95,7 +138,10 @@ const V6_COPY = {
   },
   en: {
     nav: {
-      plugins: 'SketchUp Plugins',
+      renderSkp: 'Render SKP',
+      mapSkp: 'MapSKP',
+      about: 'Who I Am',
+      plugins: 'SU Plugins',
       gallery: 'Gallery',
       projects: '1:1 Compare',
       ecosystem: 'Links',
@@ -103,9 +149,9 @@ const V6_COPY = {
       top: 'Back to top',
     },
     hero: {
-      lines: ['Architecture.', 'In every dimension.'],
-      sub: 'Arch. Vuong Dac Hiep — SketchUp AI Plugins, Design & Visualization.',
-      primary: 'Explore Plugins',
+      lines: ['SketchUp 2026.', 'Plugin Ecosystem.'],
+      sub: 'Arch. Vuong Dac Hiep — Purpose-Built Render SKP & MapSKP Plugins for Architects.',
+      primary: 'Explore Render SKP & MapSKP',
       secondary: '1:1 Comparison',
     },
     chapterCopy: [
@@ -346,33 +392,36 @@ const LOCALIZED = {
     proofCases: [
       {
         id: 'sample-01',
+        preset: 'villa',
         code: 'MẪU 01',
-        tab: '01 · Ngoại thất vòm',
-        title: 'Đối chứng Khung dây & Kết quả Render #01',
-        caption: 'Ảnh mẫu minh họa độ khớp cạnh hình học (sẽ bổ sung thêm ảnh chụp trực tiếp từ Render AI Studio).',
-        bp: '/proof/scene-01-bp.webp',
-        render: '/proof/scene-01-8k.webp',
-        metrics: ['Khớp góc nhìn 1:1', 'Mẫu đối chứng #01'],
+        tab: '01 · Biệt thự Hồ bơi',
+        title: 'Đối chứng Mô hình Clay SketchUp ↔ Kết quả Render #01',
+        caption: 'Biệt thự hiện đại mái đua — giữ nguyên 100% góc máy, đố kính và cao độ hồ bơi.',
+        bp: WIRING_SLOTS.media.renderSkpScenes.villa.before,
+        render: WIRING_SLOTS.media.renderSkpScenes.villa.after,
+        metrics: ['Khớp góc nhìn 1:1', 'Biệt thự Hiện đại'],
       },
       {
         id: 'sample-02',
+        preset: 'townhouse',
         code: 'MẪU 02',
-        tab: '02 · Không gian cầu',
-        title: 'Đối chứng Khung dây & Kết quả Render #02',
-        caption: 'Kiểm tra chi tiết lan can, độ cong vòm và ánh sáng gián tiếp.',
-        bp: '/proof/scene-03-bp.webp',
-        render: '/proof/scene-03-8k.webp',
-        metrics: ['Khớp góc nhìn 1:1', 'Mẫu đối chứng #02'],
+        tab: '02 · Nhà phố Nhiệt đới',
+        title: 'Đối chứng Mô hình Clay SketchUp ↔ Kết quả Render #02',
+        caption: 'Nhà phố 4 tầng hệ lam gỗ chắn nắng & bồn cây ban công — đúng từng thanh lam.',
+        bp: WIRING_SLOTS.media.renderSkpScenes.townhouse.before,
+        render: WIRING_SLOTS.media.renderSkpScenes.townhouse.after,
+        metrics: ['Khớp góc nhìn 1:1', 'Nhà phố Lam gỗ'],
       },
       {
         id: 'sample-03',
+        preset: 'highrise',
         code: 'MẪU 03',
-        tab: '03 · Khối cao tầng',
-        title: 'Đối chứng Khung dây & Kết quả Render #03',
-        caption: 'Kiểm tra tỷ lệ mặt đứng kính và lam chắn nắng công trình.',
-        bp: '/proof/scene-05-bp.webp',
-        render: '/proof/scene-05-8k.webp',
-        metrics: ['Khớp góc nhìn 1:1', 'Mẫu đối chứng #03'],
+        tab: '03 · Cao ốc Mặt dựng',
+        title: 'Đối chứng Mô hình Clay SketchUp ↔ Kết quả Render #03',
+        caption: 'Cao ốc văn phòng mặt dựng kính Diagrid & khối đế thương mại.',
+        bp: WIRING_SLOTS.media.renderSkpScenes.highrise.before,
+        render: WIRING_SLOTS.media.renderSkpScenes.highrise.after,
+        metrics: ['Khớp góc nhìn 1:1', 'Cao ốc Đô thị'],
       },
     ],
     ecosystemPortals: [
@@ -634,33 +683,36 @@ const LOCALIZED = {
     proofCases: [
       {
         id: 'sample-01',
+        preset: 'villa',
         code: 'SAMPLE 01',
-        tab: '01 · Exterior Arch',
-        title: 'Wireframe vs. Render Alignment #01',
-        caption: 'Sample geometry-lock comparison (live Render AI Studio captures updating soon).',
-        bp: '/proof/scene-01-bp.webp',
-        render: '/proof/scene-01-8k.webp',
-        metrics: ['1:1 Camera Lock', 'Comparison #01'],
+        tab: '01 · Pool Villa',
+        title: 'SketchUp Clay vs. Render Alignment #01',
+        caption: 'Modern cantilevered pool villa — 100% locked camera, mullions, and pool coping.',
+        bp: WIRING_SLOTS.media.renderSkpScenes.villa.before,
+        render: WIRING_SLOTS.media.renderSkpScenes.villa.after,
+        metrics: ['1:1 Camera Lock', 'Modern Villa'],
       },
       {
         id: 'sample-02',
+        preset: 'townhouse',
         code: 'SAMPLE 02',
-        tab: '02 · Vault Skywalk',
-        title: 'Wireframe vs. Render Alignment #02',
-        caption: 'Curved soffit, balustrade, and indirect daylight comparison.',
-        bp: '/proof/scene-03-bp.webp',
-        render: '/proof/scene-03-8k.webp',
-        metrics: ['1:1 Camera Lock', 'Comparison #02'],
+        tab: '02 · Louver Townhouse',
+        title: 'SketchUp Clay vs. Render Alignment #02',
+        caption: '4-story tropical townhouse with vertical timber louvers and planter balconies.',
+        bp: WIRING_SLOTS.media.renderSkpScenes.townhouse.before,
+        render: WIRING_SLOTS.media.renderSkpScenes.townhouse.after,
+        metrics: ['1:1 Camera Lock', 'Tropical Townhouse'],
       },
       {
         id: 'sample-03',
+        preset: 'highrise',
         code: 'SAMPLE 03',
-        tab: '03 · Facade Study',
-        title: 'Wireframe vs. Render Alignment #03',
-        caption: 'Glass curtainwall and horizontal shading louver alignment.',
-        bp: '/proof/scene-05-bp.webp',
-        render: '/proof/scene-05-8k.webp',
-        metrics: ['1:1 Camera Lock', 'Comparison #03'],
+        tab: '03 · Glass Tower',
+        title: 'SketchUp Clay vs. Render Alignment #03',
+        caption: 'Diagrid glass curtainwall tower and retail podium alignment.',
+        bp: WIRING_SLOTS.media.renderSkpScenes.highrise.before,
+        render: WIRING_SLOTS.media.renderSkpScenes.highrise.after,
+        metrics: ['1:1 Camera Lock', 'Curtainwall Tower'],
       },
     ],
     ecosystemPortals: [
@@ -715,6 +767,9 @@ export function getLocalizedData(lang = 'vi') {
       directChatUrl: lang === 'en' ? OWNER_INFO.whatsapp : OWNER_INFO.zalo,
     },
     commercial: COMMERCIAL_CONFIG,
+    wiring: WIRING_SLOTS,
+    journeySettings: JOURNEY_SETTINGS,
+    journey: JOURNEY_CONTENT[lang] || JOURNEY_CONTENT.vi,
     models: MODELS,
     palettes: PALETTES,
     v6: V6_COPY[lang] || V6_COPY.vi,

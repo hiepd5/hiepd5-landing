@@ -1,0 +1,18 @@
+================================================================================
+PHÔI ẢNH ĐỘNG .GIF HƯỚNG DẪN 3 BƯỚC — RENDER SKP (Render AI Studio for SketchUp)
+================================================================================
+
+Sau khi Sếp quay xong 3 ảnh động hướng dẫn cho người mới, Sếp chỉ cần:
+1. Đặt tên 3 file lần lượt là:
+   - gif-step-01.gif  (Bước 1: Mở Toolbar & Khóa Góc Camera SketchUp)
+   - gif-step-02.gif  (Bước 2: Chọn Mẫu Ánh Sáng & Vật Liệu 1 Chạm)
+   - gif-step-03.gif  (Bước 3: Bấm Render & Nhận Ảnh 4K/8K Khớp 1:1)
+2. Thả vào đúng thư mục này:
+   public/products/render-skp/
+3. Mở file `src/config/siteContent.js`, điền đường dẫn vào trường `gifUrl`:
+   - gifUrl: '/products/render-skp/gif-step-01.gif'
+   - gifUrl: '/products/render-skp/gif-step-02.gif'
+   - gifUrl: '/products/render-skp/gif-step-03.gif'
+
+(Khi `gifUrl: ''` để trống như hiện tại, trang web sẽ tự động chạy Phôi Mô Phỏng Động
+chuẩn giao diện SketchUp 2026 để khách truy cập xem vẫn đẹp và dễ hiểu 100%).

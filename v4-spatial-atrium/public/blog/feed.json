@@ -1,0 +1,53 @@
+{
+  "site_origin": "https://hiepd5.com",
+  "blog_url": "https://hiepd5.com/blog/",
+  "plugins_url": "https://hiepd5.com/plugins/",
+  "workflow_url": "https://hiepd5.com/workflow/",
+  "count": 4,
+  "posts": [
+    {
+      "slug": "mapskp-for-sketchup-xuat-ban-do-3d-1-click",
+      "title": "MapSKP for SketchUp: Xuất Bản Đồ Hiện Trạng & Khối Đô Thị 3D Chỉ 1 Click",
+      "url": "https://hiepd5.com/blog/mapskp-for-sketchup-xuat-ban-do-3d-1-click/",
+      "path": "/blog/mapskp-for-sketchup-xuat-ban-do-3d-1-click/",
+      "stream": "mapskp",
+      "primary_keyword": "map sketchup 1 click",
+      "published_at": "2026-12-04",
+      "affiliate_disclosure": false,
+      "reading_minutes": 5
+    },
+    {
+      "slug": "higgskp-for-sketchup-render-ai-4k-8k-kien-truc",
+      "title": "HiggSKP for SketchUp: Render AI 4K & 8K Giữ Nguyên Hình Học 1:1 Từ Viewport",
+      "url": "https://hiepd5.com/blog/higgskp-for-sketchup-render-ai-4k-8k-kien-truc/",
+      "path": "/blog/higgskp-for-sketchup-render-ai-4k-8k-kien-truc/",
+      "stream": "higgskp",
+      "primary_keyword": "higgskp for sketchup render ai 4k 8k",
+      "published_at": "2026-12-04",
+      "affiliate_disclosure": true,
+      "reading_minutes": 5
+    },
+    {
+      "slug": "renskp-for-sketchup-workflow-render-ai-0-dong",
+      "title": "RenSKP for SketchUp: Mẹo Render AI 0đ Credit Giữ Đúng Nét Từ File Clay",
+      "url": "https://hiepd5.com/blog/renskp-for-sketchup-workflow-render-ai-0-dong/",
+      "path": "/blog/renskp-for-sketchup-workflow-render-ai-0-dong/",
+      "stream": "renskp_donate",
+      "primary_keyword": "render sketchup ai 0 dong",
+      "published_at": "2026-12-04",
+      "affiliate_disclosure": false,
+      "reading_minutes": 4
+    },
+    {
+      "slug": "workflow-higgsfield-up4k-tvc-kien-truc-4k",
+      "title": "Workflow Higgsfield + Up4K: Biến Ảnh Render SketchUp Thành Video TVC 4K",
+      "url": "https://hiepd5.com/blog/workflow-higgsfield-up4k-tvc-kien-truc-4k/",
+      "path": "/blog/workflow-higgsfield-up4k-tvc-kien-truc-4k/",
+      "stream": "affiliate",
+      "primary_keyword": "workflow higgsfield up4k kien truc",
+      "published_at": "2026-12-04",
+      "affiliate_disclosure": true,
+      "reading_minutes": 6
+    }
+  ]
+}

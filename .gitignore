@@ -1,0 +1,30 @@
+# Env & Secrets (CTO Gate)
+.env
+.env.*
+!.env.example
+
+# Dependencies, Build & Deploy Artifacts
+node_modules/
+.vercel/
+dist/
+build/
+.cache/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local Media Generation Kit (heavy 2K/4K reference PNGs)
+BO_ANH_VA_PROMPT_GEN_TRANG_CHU_M2V3/
+
+# Separate sub-projects, staging kits & portable Ban Le archives
+spatial-showcase/
+r2_upload_pack/
+fb-group-kit/
+*_PORTABLE_BAN_LE_*.zip
+
+# Private/gated installers (HiggSKP VIP is Zalo-gated; only MapSKP & RenSKP .rbz are public)
+v4-spatial-atrium/public/downloads/HiggSkp*.rbz
+v4-spatial-atrium/public/downloads/*.exe
+v4-spatial-atrium/public/downloads/*.zip

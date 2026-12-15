@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Giáo trình tự học RenSKP Free v3.7.6 từ A–Z (10 phút)</title>
+  <meta name="description" content="Hướng dẫn tự học RenSKP Free v3.7.6 cho người mới: cài file .rbz, gắn Chrome Bridge, render ảnh Bước 1–2–3, câu lệnh mẫu và xử lý lỗi." />
+  <link rel="canonical" href="https://hiepd5.com/renskp/huong-dan/" />
+  <link rel="icon" type="image/png" href="/renskp/assets/favicon.png" />
+  <meta property="og:locale" content="vi_VN" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Giáo trình tự học RenSKP Free v3.7.6 từ A–Z (10 phút)" />
+  <meta property="og:description" content="Hướng dẫn tự học RenSKP Free v3.7.6 cho người mới: cài file .rbz, gắn Chrome Bridge, render ảnh Bước 1–2–3, câu lệnh mẫu và xử lý lỗi." />
+  <meta property="og:url" content="https://hiepd5.com/renskp/huong-dan/" />
+  <meta property="og:image" content="https://hiepd5.com/proof/real-03-oval-4k.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Giáo trình tự học RenSKP Free v3.7.6 từ A–Z (10 phút)" />
+  <meta name="twitter:description" content="Hướng dẫn tự học RenSKP Free v3.7.6 cho người mới: cài file .rbz, gắn Chrome Bridge, render ảnh Bước 1–2–3, câu lệnh mẫu và xử lý lỗi." />
+  <meta name="twitter:image" content="https://hiepd5.com/proof/real-03-oval-4k.webp" />
+  <link rel="stylesheet" href="/renskp/assets/renskp.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Tự học cài đặt và xuất ảnh 4K đầu tiên với RenSKP Free v3.7.6",
+  "description": "Hướng dẫn tự học RenSKP Free v3.7.6 cho người mới: cài file .rbz, gắn Chrome Bridge, render ảnh Bước 1–2–3, câu lệnh mẫu và xử lý lỗi.",
+  "totalTime": "PT10M",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Tải file RenSkp_for_SketchUp.rbz (72.36 MB)",
+      "text": "Tải đúng 1 tệp cài đặt duy nhất tại nút tải trên trang chủ RenSKP Free (/downloads/RenSkp_for_SketchUp.rbz) và không giải nén file .rbz."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Mở Extension Manager trong SketchUp 2021–2026",
+      "text": "Vào menu Extensions -> Extension Manager -> bấm Install Extension và trỏ tới tệp RenSkp_for_SketchUp.rbz."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Chờ 30–90 giây rồi tắt hẳn mở lại SketchUp",
+      "text": "Chờ SketchUp cài xong gói Python nhúng, bấm Yes nếu được hỏi, sau đó tắt hoàn toàn SketchUp rồi mở lại 1 lần (lần đầu mở plugin chờ 10–40 giây)."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "Mở thư mục Chrome Bridge và copy đường dẫn",
+      "text": "Trong giao diện plugin RenSKP bấm nút 🧩 Cài tiện ích -> bấm 🚀 Mở thư mục tiện ích + Chrome (đường dẫn %USERPROFILE%\\RenSkp_Chrome_Extension tự được copy sẵn)."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "name": "Bật Developer mode và Load unpacked trên Chrome",
+      "text": "Trên trang chrome://extensions, bật công tắc Developer mode góc phải trên -> bấm Load unpacked -> bấm vào thanh địa chỉ hộp thoại chọn thư mục -> Ctrl + V -> Enter -> Select Folder."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 6,
+      "name": "Đăng nhập Google Flow hoặc ChatGPT Web",
+      "text": "Mở labs.google/flow hoặc chatgpt.com trên Google Chrome bằng tài khoản cá nhân của bạn; khi kết nối xong nút tiện ích trong plugin đổi sang 🧩 ✓ xanh."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 7,
+      "name": "Chọn ổ đĩa lưu dự án ngoài ổ C",
+      "text": "Chọn thư mục lưu tại ổ D:, E: còn trống >= 2 GB hoặc bấm Lưu ngay cạnh file .skp để tránh đầy ổ hệ thống."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 8,
+      "name": "Khóa Scene 32–38mm và chạy Bước 1",
+      "text": "Bật Shadows nếu cần, khóa góc máy đẹp rồi bấm chạy Bước 1; plugin tự chụp Viewport và tự ghép Master Prompt chuẩn hình học."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 9,
+      "name": "Gõ mô tả bổ sung và chạy Bước 2 qua Chrome Bridge",
+      "text": "Chỉ gõ thêm phần mô tả ánh sáng/bối cảnh vào ô bổ sung, gửi qua Flow hoặc ChatGPT Web; hệ thống tự chấm QA Nét Đỏ loại ảnh lệch góc."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 10,
+      "name": "Chạy Bước 3 chia lưới 3×2 ghép 4K và mở thư mục ảnh",
+      "text": "Chọn chia lưới 3×2 để ghép ảnh 4K (hoặc mở sớm 8K 4×3), rồi bấm 📂 MỞ TRONG THƯ MỤC (hoặc 📋 Copy đường dẫn) để xem thành phẩm."
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Trang chủ",
+      "item": "https://hiepd5.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "RenSKP Free",
+      "item": "https://hiepd5.com/renskp/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Giáo trình tự học",
+      "item": "https://hiepd5.com/renskp/huong-dan/"
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header id="hdNav" class="hd-nav-wrap">
+    <div class="hd-nav-in">
+      <div class="hd-brand-cluster">
+        <a class="hd-brand" href="/"><span class="hd-mark" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="12" height="12" stroke="#d4b982" stroke-width="1.6"/><circle cx="8" cy="8" r="2.2" fill="#d4b982"/></svg></span><span>HIỆPD5<span class="brand-sub"> · HD5 STUDIO</span></span></a>
+        <span class="hd-sep" aria-hidden="true">/</span>
+        <a class="hd-prod-pill" href="/renskp/" aria-label="Trang chính RenSKP Free">
+          <span class="fb-dot fb-dot--renskp" aria-hidden="true"></span>
+          <img src="/renskp/assets/renskp_icon_128.webp" alt="Logo RenSKP Free for SketchUp" width="20" height="20" />
+          <span>RenSKP Free</span>
+          <span class="hd-prod-ver">v3.7.6</span>
+        </a>
+      </div>
+      <nav class="hd-nav-links" aria-label="Điều hướng RenSKP Free">
+        <a href="/renskp/">Tổng quan</a> <a class="is-active" aria-current="page" href="/renskp/huong-dan/">Giáo trình 10 phút</a>
+        <span class="hd-eco-sep" aria-hidden="true"></span> <a class="hd-eco-chip" href="/mapskp/"><span class="fb-dot fb-dot--mapskp" aria-hidden="true"></span><span>MapSKP</span></a> <a class="hd-eco-chip" href="/higgskp/"><span class="fb-dot fb-dot--higgskp" aria-hidden="true"></span><span>HiggSKP VIP</span></a>
+      </nav>
+      <div class="hd-nav-act">
+        <div class="bgm-ctl">
+          <button type="button" id="hdBgmBtn" class="bgm-pill" aria-pressed="false" title="Nhạc nền không gian">
+            <span class="bgm-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="bgm-lbl">Nhạc nền</span>
+          </button>
+          <button type="button" id="hdBgmNext" class="bgm-next" aria-label="Đổi bản nhạc">01/02</button>
+        </div>
+        <a class="pill-zalo" href="https://zalo.me/0979591156" target="_blank" rel="noopener noreferrer"><span>Zalo<span class="zalo-sub"> Kỹ thuật</span> →</span></a>
+        <button type="button" id="hdBurger" class="burger" aria-expanded="false" aria-controls="hdDrawer" aria-label="Mở menu điều hướng">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2 5h14M2 9h14M2 13h14" stroke="#f5f3ee" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <nav id="hdDrawer" class="mob-drawer" aria-label="Điều hướng di động RenSKP Free">
+    <p class="mob-group-lbl">Trong mục RenSKP Free</p>
+    <a href="/renskp/">Tổng quan</a><a class="is-active" aria-current="page" href="/renskp/huong-dan/">Giáo trình 10 phút</a>
+    <p class="mob-group-lbl">Hệ sinh thái HiepD5.com</p>
+    <a href="/mapskp/"><span class="fb-dot fb-dot--mapskp" aria-hidden="true"></span><span>MapSKP v3.3.0 — Bản đồ &amp; Địa hình 1:1</span></a><a class="is-active" href="/renskp/"><span class="fb-dot fb-dot--renskp" aria-hidden="true"></span><span>RenSKP Free — Diễn họa AI miễn phí</span></a><a href="/higgskp/"><span class="fb-dot fb-dot--higgskp" aria-hidden="true"></span><span>HiggSKP VIP — 8K/16K Higgsfield MCP</span></a><a href="/workflow/"><span>Workflow Video 4K thực chiến</span></a><a href="/blog/"><span>Blog kiến trúc &amp; SEO</span></a><a href="/plugins/"><span>Tổng hợp 3 Plugin SketchUp</span></a><a href="/"><span>Trang chủ HiepD5.com</span></a>
+  </nav>
+  <main class="sheet-main">
+    <aside class="sheet-index" aria-label="Mục lục tờ bản vẽ">
+      <p class="sheet-index-title">Danh mục tờ bản vẽ</p>
+      <a href="#lo-trinh-nhanh"><span>G-00</span>Lộ trình 10 phút</a>
+      <a href="#chuan-bi"><span>G-01</span>Chuẩn bị máy</a>
+      <a href="#cai-dat"><span>G-02</span>Cài .RBZ</a>
+      <a href="#chrome-bridge"><span>G-03</span>Chrome Bridge</a>
+      <a href="#anh-dau-tien"><span>G-04</span>Ảnh đầu tiên</a>
+      <a href="#cau-lenh-mau"><span>G-05</span>Câu lệnh mẫu</a>
+      <a href="#xu-ly-loi"><span>G-06</span>Xử lý lỗi</a>
+      <a href="#cap-nhat"><span>G-07</span>Cập nhật</a>
+      <a href="#video-hoc"><span>G-08</span>Video &amp; Bước tiếp</a>
+    </aside>
+    <div class="wrap">
+      <section class="hero-sheet dotgrid" id="lo-trinh-nhanh">
+        <p class="eyebrow"><span class="sheet-no">G-00</span>Giáo trình tự học cho người mới · Không cần đăng nhập</p>
+        <h1>Học RenSKP Free từng bước: từ cài đặt đến ảnh 4K đầu tiên</h1>
+        <p class="lead">Làm theo đúng thứ tự bên dưới và tích vào từng ô kiểm tra. Toàn bộ tiến độ học chỉ lưu trên trình duyệt tại máy bạn, không gửi dữ liệu ra ngoài.</p>
+        <div class="guide-quick">
+          <a class="card" href="#cai-dat" style="color:inherit;text-decoration:none;">
+            <span class="tag-pill">CHẶNG 1 · ~3 PHÚT</span>
+            <h3>Tải &amp; cài tệp .RBZ</h3>
+            <p class="muted">Cài qua Extension Manager và tắt hẳn mở lại SketchUp 1 lần.</p>
+          </a>
+          <a class="card" href="#chrome-bridge" style="color:inherit;text-decoration:none;">
+            <span class="tag-pill">CHẶNG 2 · ~3 PHÚT</span>
+            <h3>Cài Chrome Bridge</h3>
+            <p class="muted">Load unpacked vào Chrome để kết nối Google Flow hoặc ChatGPT Web.</p>
+          </a>
+          <a class="card" href="#anh-dau-tien" style="color:inherit;text-decoration:none;">
+            <span class="tag-pill">CHẶNG 3 · ~4 PHÚT</span>
+            <h3>Xuất ảnh 4K đầu tiên</h3>
+            <p class="muted">Chạy Bước 1 → Bước 2 chấm Nét Đỏ → Bước 3 ghép lưới 3×2.</p>
+          </a>
+        </div>
+      </section>
+
+      <section class="sheet-sec" id="chuan-bi">
+        <p class="eyebrow"><span class="sheet-no">G-01</span>Chuẩn bị trước khi bắt đầu</p>
+        <h2>Kiểm tra cấu hình &amp; tài khoản AI cá nhân</h2>
+        <div class="paper-card">
+          <div class="spec-table-wrap" style="border-color:rgba(15,23,42,0.2);background:rgba(255,255,255,0.8);">
+            <table class="spec-table">
+              <thead>
+                <tr><th>Hạng mục</th><th>Yêu cầu chuẩn để chạy mượt</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Hệ điều hành</strong></td><td>Windows 10 hoặc Windows 11 <strong>64-bit</strong></td></tr>
+                <tr><td><strong>SketchUp</strong></td><td>SketchUp <strong>2021 – 2026</strong></td></tr>
+                <tr><td><strong>Trình duyệt</strong></td><td><strong>Google Chrome</strong> (bắt buộc để chạy Chrome Bridge)</td></tr>
+                <tr><td><strong>Dung lượng trống</strong></td><td>Còn trống <strong>≥ 2 GB</strong> (ưu tiên lưu dự án ở ổ D:, E: ngoài ổ C:)</td></tr>
+                <tr><td><strong>Tài khoản AI web</strong></td><td>Tài khoản <a href="https://labs.google/flow" target="_blank" rel="noopener noreferrer">Google Flow (labs.google/flow)</a> hoặc <a href="https://chatgpt.com" target="_blank" rel="noopener noreferrer">ChatGPT Web (chatgpt.com)</a> của chính bạn</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="margin:8px 0 0;"><strong>Lưu ý:</strong> Máy không cần cài Python hay quyền Administrator vì Python và OpenCV đã được đóng gói sẵn bên trong tệp <code>.rbz</code>.</p>
+        </div>
+      </section>
+
+      <div class="checklist" data-store="hd5_renskp_checklist_v1">
+        <div class="card" style="margin-top:32px;">
+          <div class="progress-meta">
+            <strong>📋 Thanh tiến độ tự học của bạn (lưu cục bộ <code>localStorage</code> trên máy này)</strong>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span data-progress-label>Đã xong 0 / 13 bước (0%)</span>
+              <button type="button" class="copy-btn" data-check-reset>Làm mới checklist</button>
+            </div>
+          </div>
+          <div class="progress" aria-hidden="true"><div class="progress-fill" data-progress-fill></div></div>
+        </div>
+
+        <section class="sheet-sec" id="cai-dat">
+          <p class="eyebrow"><span class="sheet-no">G-02</span>Chặng 1 (~3 phút)</p>
+          <h2>Tải và cài đặt tệp .RBZ vào SketchUp</h2>
+          <div class="paper-card">
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <label class="check-item"><input type="checkbox" data-check-id="s1_download" /><span><strong>Bước 1:</strong> Tải thẳng tệp duy nhất <code>RenSkp_for_SketchUp.rbz</code> (72.36 MB) tại <a href="/downloads/RenSkp_for_SketchUp.rbz" download="RenSkp_for_SketchUp.rbz">link tải trực tiếp trên hiepd5.com</a>. Tuyệt đối <strong>không giải nén</strong> file <code>.rbz</code>.</span></label>
+              <label class="check-item"><input type="checkbox" data-check-id="s2_ext_mgr" /><span><strong>Bước 2:</strong> Mở SketchUp → vào menu <strong>Extensions → Extension Manager → Install Extension</strong> → chọn tệp <code>.rbz</code> vừa tải và bấm <strong>Yes</strong>.</span></label>
+              <label class="check-item"><input type="checkbox" data-check-id="s3_wait" /><span><strong>Bước 3:</strong> Chờ <strong>30–90 giây</strong> để SketchUp giải nén gói Python nhúng (không tắt ngang cửa sổ khi thấy hơi khựng).</span></label>
+              <label class="check-item"><input type="checkbox" data-check-id="s4_restart" /><span><strong>Bước 4:</strong> <strong>Tắt hẳn toàn bộ SketchUp rồi mở lại 1 lần</strong>. Vào <code>Extensions → RenSKP Free</code> (lần khởi động đầu có thể chờ 10–40 giây).</span></label>
+            </div>
+          </div>
+        </section>
+
+        <section class="sheet-sec" id="chrome-bridge">
+          <p class="eyebrow"><span class="sheet-no">G-03</span>Chặng 2 (~3 phút)</p>
+          <h2>Gắn tiện ích RenSkp Chrome Bridge</h2>
+          <div class="paper-card">
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <label class="check-item"><input type="checkbox" data-check-id="b1_open_ext" /><span><strong>Bước 5:</strong> Trên thanh công cụ plugin RenSKP, bấm nút <strong>🧩 Cài tiện ích</strong> → bấm <strong>🚀 Mở thư mục tiện ích + Chrome</strong> (đường dẫn <code>%USERPROFILE%\RenSkp_Chrome_Extension</code> tự tạo và tự copy vào Ctrl+V).</span></label>
+              <label class="check-item"><input type="checkbox" data-check-id="b2_dev_mode" /><span><strong>Bước 6:</strong> Trên cửa sổ Chrome trang <code>chrome://extensions</code>, bật công tắc <strong>Developer mode</strong> ở góc trên bên phải.</span></label>
+              <label class="check-item"><input type="checkbox" data-check-id="b3_load_unpacked" /><span><strong>Bước 7:</strong> Bấm <strong>Load unpacked</strong> → bấm chuột vào thanh địa chỉ phía trên hộp thoại → nhấn <strong>Ctrl + V</strong> → nhấn <strong>Enter</strong> → bấm <strong>Select Folder</strong>.</span></label>
+              <label class="check-item"><input type="checkbox" data-check-id="b4_login_ai" /><span><strong>Bước 8:</strong> Mở tab <a href="https://labs.google/flow" target="_blank" rel="noopener noreferrer">labs.google/flow</a> hoặc <a href="https://chatgpt.com" target="_blank" rel="noopener noreferrer">chatgpt.com</a> trên Chrome và đăng nhập tài khoản của bạn. Kiểm tra nút tiện ích trong plugin đã chuyển sang màu xanh <strong>🧩 ✓</strong>.</span></label>
+            </div>
+          </div>
+        </section>
+
+        <section class="sheet-sec" id="anh-dau-tien">
+          <p class="eyebrow"><span class="sheet-no">G-04</span>Chặng 3 (~4 phút)</p>
+          <h2>Render bức ảnh 4K đầu tiên (Bước 1 → 2 → 3)</h2>
+          <div class="paper-card">
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <label class="check-item"><input type="checkbox" data-check-id="r1_drive" /><span><strong>Bước 9 (Chống tràn ổ C):</strong> Chọn thư mục lưu dự án ở ổ <code>D:/</code> hoặc <code>E:/</code> còn trống ≥ 2 GB, hoặc bấm nút <strong>Lưu ngay cạnh file .skp</strong>.</span></label>
+              <label class="check-item"><input type="checkbox" data-check-id="r2_scene" /><span><strong>Bước 10 (Khóa Scene chuẩn):</strong> Trong SketchUp đặt tiêu cự camera <strong>32–38mm</strong>, bật <strong>Shadows</strong> nếu cần bóng nắng, rồi bấm chạy <strong>Bước 1</strong> để xuất khung nền (Master Prompt giữ nét 1:1 được hệ thống tự ghép sẵn ở đầu lệnh).</span></label>
+              <label class="check-item"><input type="checkbox" data-check-id="r3_step2_qa" /><span><strong>Bước 11 (Bước 2 + Chấm Nét Đỏ):</strong> Gõ thêm mô tả bổ sung ngắn (hoặc copy từ mục G-05 bên dưới), gửi render qua Chrome Bridge. Xem điểm QA Nét Đỏ: ảnh nào lệch tỷ lệ hoặc phóng to sẽ tự bị loại ngay để tránh hỏng hình khối.</span></label>
+              <label class="check-item"><input type="checkbox" data-check-id="r4_step3_4k" /><span><strong>Bước 12 (Bước 3 Chia lưới 4K):</strong> Chọn ảnh Bước 2 ưng ý → chạy <strong>Bước 3</strong> theo lưới <code>3×2</code> để nâng nét thành ảnh 4K (hoặc bật chế độ mở sớm <code>8K 4×3</code>).</span></label>
+              <label class="check-item"><input type="checkbox" data-check-id="r5_open_folder" /><span><strong>Bước 13 (Mở file thành phẩm):</strong> Bấm nút <strong>📂 MỞ TRONG THƯ MỤC (TÔ SÁNG FILE NGAY)</strong> hoặc nút <strong>📋 Copy đường dẫn</strong> để lấy ảnh gửi khách ngay.</span></label>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="sheet-sec" id="cau-lenh-mau">
+        <p class="eyebrow"><span class="sheet-no">G-05</span>Thư viện câu lệnh bổ sung nhanh</p>
+        <h2>Mẫu mô tả copy dán trực tiếp vào ô Bước 1/Bước 2</h2>
+        <p class="muted" style="margin-bottom:12px;">Vì <strong>Master Prompt khóa nét 1:1</strong> đã được ẩn và tự động ghép trước mỗi lệnh gửi đi, bạn chỉ cần gõ hoặc copy các đoạn mô tả ngắn dưới đây:</p>
+        <div class="paper-card" style="display:flex;flex-direction:column;gap:10px;">
+          <div class="copy-chip">
+            <code>Ánh sáng chiều muộn 17h, nắng vàng ấm, bóng đổ dài</code>
+            <button type="button" class="copy-btn" data-copy="Ánh sáng chiều muộn 17h, nắng vàng ấm, bóng đổ dài">Sao chép câu lệnh</button>
+          </div>
+          <div class="copy-chip">
+            <code>Trời nhiều mây sau mưa, mặt đường ướt phản chiếu nhẹ</code>
+            <button type="button" class="copy-btn" data-copy="Trời nhiều mây sau mưa, mặt đường ướt phản chiếu nhẹ">Sao chép câu lệnh</button>
+          </div>
+          <div class="copy-chip">
+            <code>Cây xanh nhiệt đới, người đi bộ, không khí đô thị Việt Nam</code>
+            <button type="button" class="copy-btn" data-copy="Cây xanh nhiệt đới, người đi bộ, không khí đô thị Việt Nam">Sao chép câu lệnh</button>
+          </div>
+          <div class="copy-chip">
+            <code>Nội thất ban đêm, đèn vàng 3000K, kính phản chiếu nhẹ</code>
+            <button type="button" class="copy-btn" data-copy="Nội thất ban đêm, đèn vàng 3000K, kính phản chiếu nhẹ">Sao chép câu lệnh</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="sheet-sec" id="xu-ly-loi">
+        <p class="eyebrow"><span class="sheet-no">G-06</span>Bảng xử lý sự cố thường gặp</p>
+        <h2>Khi gặp lỗi — tự kiểm tra trong 30 giây</h2>
+        <div class="paper-card">
+          <div class="spec-table-wrap" style="border-color:rgba(15,23,42,0.2);background:rgba(255,255,255,0.85);">
+            <table class="spec-table">
+              <thead>
+                <tr><th>Hiện tượng gặp phải</th><th>Cách khắc phục ngay</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Nút Chrome Bridge chưa xanh 🧩 ✓ (hoặc không đẩy được ảnh)</strong></td>
+                  <td>Mở <code>chrome://extensions</code> → bấm nút <strong>Reload (↻)</strong> ở thẻ RenSkp Chrome Bridge → kiểm tra bạn đã đăng nhập sẵn Flow/ChatGPT chưa → đóng mở lại tab web AI. Nếu Chrome chưa kết nối kịp, bạn vẫn có thể lấy ảnh Bước 1 ở thư mục dự án để tải lên web AI thủ công.</td>
+                </tr>
+                <tr>
+                  <td><strong>Báo "Máy chủ nội bộ chưa khởi động được"</strong></td>
+                  <td>Bấm nút <em>Thử khởi động lại</em> trong plugin. Nếu máy có BKAV, Kaspersky hoặc Avast, hãy thêm thư mục <code>%APPDATA%\SketchUp</code> vào danh sách loại trừ rồi mở lại SketchUp.</td>
+                </tr>
+                <tr>
+                  <td><strong>Lần đầu mở plugin thấy đứng khá lâu</strong></td>
+                  <td>Bình thường trên Windows: lần đầu mở có thể hiện thông báo khởi động <strong>10–40 giây</strong> do hệ thống quét thư viện Python nhúng.</td>
+                </tr>
+                <tr>
+                  <td><strong>Báo ổ C sắp đầy khi xuất ảnh</strong></td>
+                  <td>Chọn lại thư mục dự án sang ổ <code>D:/</code>, <code>E:/</code> hoặc bấm nút <strong>Lưu ngay cạnh file .skp</strong> trước khi chạy Bước 1 / Bước 3.</td>
+                </tr>
+                <tr>
+                  <td><strong>Cần hỗ trợ trực tiếp trên file công trình</strong></td>
+                  <td>Bấm nút <strong>🩺 Tự chẩn đoán</strong> trên thanh trên cùng của plugin → bấm <strong>Copy báo cáo</strong> và dán gửi qua <a href="https://zalo.me/0979591156" target="_blank" rel="noopener noreferrer">Zalo 0979 591 156</a>.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="sheet-sec" id="cap-nhat">
+        <p class="eyebrow"><span class="sheet-no">G-07</span>Nâng cấp phiên bản mới</p>
+        <h2>Cách cập nhật nhanh (không mất dự án cũ)</h2>
+        <div class="card">
+          <p class="muted">Khi có phiên bản mới, plugin hiện banner thông báo ở góc trên. Bạn chỉ cần bấm <strong>⬆️ Cập nhật ngay</strong> (gói vá nhẹ ~1.94 MB, giữ nguyên toàn bộ thư mục <code>Projects/</code> và Preset đã lưu). Bản cũ sẽ tự đóng khi có bản cập nhật bắt buộc; sau khi cập nhật xong hãy <strong>tắt hẳn SketchUp rồi mở lại 1 lần</strong> để nạp lõi mới.</p>
+        </div>
+      </section>
+
+      <section class="sheet-sec" id="video-hoc">
+        <p class="eyebrow"><span class="sheet-no">G-08</span>Video minh họa &amp; Bước nâng cấp tiếp theo</p>
+        <h2>Xem lại toàn bộ quy trình qua video</h2>
+        <div class="yt-wrap">
+          <button type="button" class="yt-lite" data-yt-id="rQ5jp_e9Z44" data-yt-title="Hướng dẫn RenSKP Free cho SketchUp từ A đến Z">
+            <img src="/proof/real-03-oval-4k.webp" alt="Video hướng dẫn thực hành RenSKP Free trên SketchUp" width="1280" height="720" loading="lazy" />
+            <span class="yt-overlay">
+              <span class="yt-play" aria-hidden="true">▶</span>
+              <span class="yt-caption">Bấm để phát video hướng dẫn đầy đủ (youtube-nocookie)</span>
+            </span>
+          </button>
+        </div>
+        <div class="cta-banner" style="margin-top:20px;">
+          <div>
+            <h2>Đã thành thạo RenSKP Free và muốn chạy nhanh hơn với 6–8 luồng + 16K?</h2>
+            <p class="muted">Khám phá HiggSKP VIP kết nối Higgsfield MCP đa luồng và hỗ trợ 1-1 qua nhóm Zalo riêng.</p>
+          </div>
+          <div class="cta-row" style="margin:0;">
+            <a class="btn btn-primary" href="/higgskp/">Xem HiggSKP VIP →</a>
+            <a class="btn btn-secondary" href="https://zalo.me/0979591156" target="_blank" rel="noopener noreferrer">Hỏi Zalo 0979 591 156</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="m2-colophon" aria-label="Pháp lý Việt Nam 2026 và Bản quyền">
+    <div class="m2-foot-wrap">
+      <div class="m2-foot-cols">
+        <div><div class="hd-brand" style="margin-bottom:10px;"><span class="hd-mark" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="12" height="12" stroke="#d4b982" stroke-width="1.6"/><circle cx="8" cy="8" r="2.2" fill="#d4b982"/></svg></span><span>HIỆPD5 · HiepD5 Studio</span></div><p style="margin:0 0 8px;">Xưởng nghiên cứu thực hành kiến trúc và bộ 3 Plugin SketchUp giữ hình học 1:1 của KTS. Vương Đắc Hiệp.</p><p style="margin:0;">Zalo kỹ thuật: <a href="tel:0979591156">0979 591 156</a> · Email: <a href="mailto:support@hiepd5.com">support@hiepd5.com</a></p></div>
+        <div>
+          <h3 class="m2-foot-h">Bộ 3 Plugin SketchUp</h3>
+          <ul class="m2-foot-list"><li><a href='/mapskp/'>MapSKP v3.3.0 (Bản đồ &amp; DEM 1:1)</a></li><li><a href='/renskp/'>RenSKP Free (Miễn phí vĩnh viễn)</a></li><li><a href='/renskp/huong-dan/'>Giáo trình RenSKP Free 10 phút</a></li><li><a href='/higgskp/'>HiggSKP VIP (8K/16K Đa luồng)</a></li></ul>
+        </div>
+        <div>
+          <h3 class="m2-foot-h">Quy trình &amp; Nghiên cứu</h3>
+          <ul class="m2-foot-list"><li><a href='/'>Trang chủ Monograph M2-V3</a></li><li><a href='/plugins/'>So sánh 3 Plugin SketchUp</a></li><li><a href='/workflow/'>Workflow Video 4K Thực chiến</a></li><li><a href='/blog/'>Blog &amp; Kỹ thuật Render AI</a></li></ul>
+        </div>
+        <div><h3 class='m2-foot-h'>Pháp lý &amp; Dữ liệu mở</h3><p style='margin:0 0 10px;'>Tuân thủ Luật BVDLCN <code>91/2025/QH15</code>: website tĩnh không lưu trữ hồ sơ người dùng, không OAuth và không cài cookie theo dõi ngầm.</p><ul class='m2-foot-list'><li><a href='/llms.txt'>Tệp chuẩn AI Search (/llms.txt)</a></li></ul></div>
+      </div>
+      <div class="m2-legal-box">
+        <div><strong>Nguồn mở &amp; Clean-IP:</strong> Dữ liệu bản đồ mở: © OpenStreetMap contributors (ODbL) · RenSKP Free, MapSKP và HiggSKP là công cụ độc lập do KTS. Vương Đắc Hiệp (HiepD5 Studio) phát triển, không phải sản phẩm chính thức và không liên kết thương hiệu với Trimble Inc. (SketchUp®), Google LLC hoặc Higgsfield.</div>
+      </div>
+    </div>
+  </footer>
+  <script>
+(function () {
+  document.querySelectorAll('.cmp').forEach(function (root) {
+    var stage = root.querySelector('.cmp-stage');
+    var range = root.querySelector('.cmp-range');
+    var holdBtn = root.querySelector('.cmp-hold');
+    var beforeImg = root.querySelector('.cmp-before');
+    var afterImg = root.querySelector('.cmp-after');
+    if (stage && range) {
+      var sync = function () {
+        stage.style.setProperty('--pos', range.value + '%');
+      };
+      range.addEventListener('input', sync);
+      range.addEventListener('change', sync);
+      sync();
+    }
+    if (stage && holdBtn) {
+      var startHold = function () {
+        stage.classList.add('is-holding');
+        holdBtn.classList.add('is-active');
+      };
+      var endHold = function () {
+        stage.classList.remove('is-holding');
+        holdBtn.classList.remove('is-active');
+      };
+      holdBtn.addEventListener('pointerdown', startHold);
+      holdBtn.addEventListener('pointerup', endHold);
+      holdBtn.addEventListener('pointerleave', endHold);
+      holdBtn.addEventListener('pointercancel', endHold);
+      holdBtn.addEventListener('keydown', function (e) {
+        if (e.key === ' ' || e.key === 'Enter') startHold();
+      });
+      holdBtn.addEventListener('keyup', endHold);
+    }
+    var thumbs = root.querySelectorAll('.cmp-thumb-btn');
+    thumbs.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var bSrc = btn.getAttribute('data-before');
+        var aSrc = btn.getAttribute('data-after');
+        var bAlt = btn.getAttribute('data-before-alt') || '';
+        var aAlt = btn.getAttribute('data-after-alt') || '';
+        if (beforeImg && bSrc) { beforeImg.src = bSrc; if (bAlt) beforeImg.alt = bAlt; }
+        if (afterImg && aSrc) { afterImg.src = aSrc; if (aAlt) afterImg.alt = aAlt; }
+        thumbs.forEach(function (t) {
+          var active = t === btn;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+      });
+    });
+  });
+
+  document.querySelectorAll('.yt-lite').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var vid = btn.getAttribute('data-yt-id');
+      if (!vid) return;
+      var wrap = btn.parentElement;
+      if (!wrap) return;
+      var ifr = document.createElement('iframe');
+      ifr.className = 'yt-frame';
+      ifr.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(vid) + '?autoplay=1&rel=0';
+      ifr.title = btn.getAttribute('data-yt-title') || 'Video hướng dẫn HD5 Studio';
+      ifr.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+      ifr.setAttribute('allowfullscreen', '');
+      wrap.innerHTML = '';
+      wrap.appendChild(ifr);
+    });
+  });
+
+  document.querySelectorAll('.copy-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var text = btn.getAttribute('data-copy') || '';
+      if (!text) return;
+      var orig = btn.getAttribute('data-label') || btn.textContent;
+      btn.setAttribute('data-label', orig);
+      var done = function () {
+        btn.textContent = '✓ Đã chép';
+        setTimeout(function () { btn.textContent = orig; }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () { done(); });
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        done();
+      }
+    });
+  });
+
+  document.querySelectorAll('.checklist[data-store]').forEach(function (box) {
+    var key = box.getAttribute('data-store');
+    var inputs = box.querySelectorAll('input[type="checkbox"][data-check-id]');
+    var fill = box.querySelector('[data-progress-fill]');
+    var label = box.querySelector('[data-progress-label]');
+    var resetBtn = box.querySelector('[data-check-reset]');
+    var state = {};
+    try {
+      var raw = localStorage.getItem(key);
+      if (raw) state = JSON.parse(raw) || {};
+    } catch (e) {
+      state = {};
+    }
+    var refresh = function () {
+      var total = inputs.length;
+      var count = 0;
+      inputs.forEach(function (inp) {
+        if (inp.checked) count += 1;
+      });
+      var pct = total ? Math.round((count / total) * 100) : 0;
+      if (fill) fill.style.width = pct + '%';
+      if (label) label.textContent = 'Đã xong ' + count + ' / ' + total + ' bước (' + pct + '%)';
+    };
+    inputs.forEach(function (inp) {
+      var id = inp.getAttribute('data-check-id');
+      if (state[id]) inp.checked = true;
+      inp.addEventListener('change', function () {
+        state[id] = !!inp.checked;
+        try { localStorage.setItem(key, JSON.stringify(state)); } catch (e) {}
+        refresh();
+      });
+    });
+    if (resetBtn) {
+      resetBtn.addEventListener('click', function () {
+        state = {};
+        inputs.forEach(function (inp) { inp.checked = false; });
+        try { localStorage.removeItem(key); } catch (e) {}
+        refresh();
+      });
+    }
+    refresh();
+  });
+
+  var idxLinks = document.querySelectorAll('.sheet-index a[href^="#"]');
+  if (idxLinks.length && 'IntersectionObserver' in window) {
+    var map = {};
+    idxLinks.forEach(function (a) {
+      var target = document.getElementById(a.getAttribute('href').slice(1));
+      if (target) map[target.id] = a;
+    });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (ent) {
+        if (ent.isIntersecting && map[ent.target.id]) {
+          idxLinks.forEach(function (l) { l.classList.remove('is-active'); });
+          map[ent.target.id].classList.add('is-active');
+        }
+      });
+    }, { rootMargin: '-25% 0px -60% 0px' });
+    Object.keys(map).forEach(function (id) {
+      io.observe(document.getElementById(id));
+    });
+  }
+})();
+</script>
+  <script src="/home-v14/bgm-sync.js" defer></script>
+</body>
+</html>

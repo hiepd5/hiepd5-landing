@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { KineticBtn } from './SpatialHUD';
+import { SketchUpCompareArt } from './SketchUpStudioArt';
 
 export default function OverviewProofDrawer({
   data,
@@ -134,26 +135,41 @@ export default function OverviewProofDrawer({
             onPointerUp={handlePointerUp}
             onPointerCancel={handlePointerUp}
           >
-            {/* Base Full 8K Photorealistic Render */}
-            <img
-              src={activeCase.render}
-              alt={activeCase.title}
-              className="proof-img proof-img-render"
-              loading="lazy"
-              decoding="async"
-              draggable={false}
-            />
+            {/* Base Full Photorealistic Render (or Clean Vector Studio Scene) */}
+            {activeCase.render ? (
+              <img
+                src={activeCase.render}
+                alt={activeCase.title}
+                className="proof-img proof-img-render"
+                loading="lazy"
+                decoding="async"
+                draggable={false}
+              />
+            ) : (
+              <div className="proof-img proof-img-render">
+                <SketchUpCompareArt preset={activeCase.preset || 'villa'} mode="render" />
+              </div>
+            )}
 
-            {/* Clipped 1:1 CAD Blueprint Overlay */}
-            <img
-              src={activeCase.bp}
-              alt={`${activeCase.title} — 1:1 Blueprint`}
-              className="proof-img proof-img-bp"
-              style={{ clipPath: `inset(0 ${100 - splitPct}% 0 0)` }}
-              loading="lazy"
-              decoding="async"
-              draggable={false}
-            />
+            {/* Clipped 1:1 SketchUp Clay Overlay */}
+            {activeCase.bp ? (
+              <img
+                src={activeCase.bp}
+                alt={`${activeCase.title} — 1:1 Clay`}
+                className="proof-img proof-img-bp"
+                style={{ clipPath: `inset(0 ${100 - splitPct}% 0 0)` }}
+                loading="lazy"
+                decoding="async"
+                draggable={false}
+              />
+            ) : (
+              <div
+                className="proof-img proof-img-bp"
+                style={{ clipPath: `inset(0 ${100 - splitPct}% 0 0)` }}
+              >
+                <SketchUpCompareArt preset={activeCase.preset || 'villa'} mode="clay" />
+              </div>
+            )}
 
             {/* Corner Spec Badges */}
             <span className="proof-corner-tag is-left">{ov.sliderLabelLeft}</span>

@@ -1,0 +1,111 @@
+{
+  "ok": true,
+  "r2_bucket_target": "assets.hiepd5.com",
+  "r2_prefix": "media-r2/",
+  "cache_control_header": "public, max-age=31536000, immutable",
+  "upload_note": "Keo tha toan bo thu muc r2_upload_pack/* vao prefix media-r2/ tren Cloudflare R2, sau do bat R2_CDN_BASE='https://assets.hiepd5.com' trong siteContent.js.",
+  "file_count": 20,
+  "total_mb": 6.68,
+  "files": [
+    {
+      "path": "gallery/gal-01.webp",
+      "size_kb": 206.5,
+      "sha256": "700bfc7ad9f15adfe065e88cc797f4c43108bb7875811a94cf3959d5b6ebab55"
+    },
+    {
+      "path": "gallery/gal-02.webp",
+      "size_kb": 109.1,
+      "sha256": "aa495b746b3b984ceb94db780c9f7fc20413db0373e9959ab484d4a9aa66c084"
+    },
+    {
+      "path": "gallery/gal-03.webp",
+      "size_kb": 98.8,
+      "sha256": "a3c58bdbbd2c53975090d816de007f7851306e259d245aa02ad800cc642c5282"
+    },
+    {
+      "path": "gallery/gal-04.webp",
+      "size_kb": 137.3,
+      "sha256": "147409eadefd36e6797aac3bf27386de2f4196ab7a256e08f4a6269f18778224"
+    },
+    {
+      "path": "profile/kts-hiepd5.webp",
+      "size_kb": 23.8,
+      "sha256": "6fdd83562c9e5be4a9996c9610bfdcb3a9f2e545d4b11a5e62f8fb347e6124b7"
+    },
+    {
+      "path": "render-skp/scene-01-after.webp",
+      "size_kb": 371.5,
+      "sha256": "c88200506f307567827397cd3df0cd009f4c1cdc35bc97ba3ef0b2cf866cb31b"
+    },
+    {
+      "path": "render-skp/scene-01-before.webp",
+      "size_kb": 114.3,
+      "sha256": "ed7b55ba489003fc64eb77485ac8cd9dbeeb59dc3e122ff9c1345b580a8c43bf"
+    },
+    {
+      "path": "render-skp/scene-02-after.webp",
+      "size_kb": 184.7,
+      "sha256": "8dcfad26f45d3c57de4ed4df7c1effc73791e3d8d622b04247b8d8af5e599587"
+    },
+    {
+      "path": "render-skp/scene-02-before.webp",
+      "size_kb": 79.2,
+      "sha256": "e6e1bc239c6b78058ff6040cd4b52b4966bb5c04ea56d7a087043e89c0e12ceb"
+    },
+    {
+      "path": "render-skp/scene-03-after.webp",
+      "size_kb": 173.6,
+      "sha256": "81f0c6956ab02f854a025ab572d5d9db7ae2514c84bb48d4f3643d3ffd1df08c"
+    },
+    {
+      "path": "render-skp/scene-03-before.webp",
+      "size_kb": 81.6,
+      "sha256": "54e0ed9f1378b6aeff806eaa498da85dde8aefd461fb0e2b58aae77527084b25"
+    },
+    {
+      "path": "workflow/wf-higgskp-tvc/loop.mp4",
+      "size_kb": 1023.2,
+      "sha256": "94e375b28c0863d7632862b16430a5496a042156e8e9f7e84f3e283c490ce53e"
+    },
+    {
+      "path": "workflow/wf-higgskp-tvc/loop.webm",
+      "size_kb": 1502.0,
+      "sha256": "dab5d1fef3d97391c1d675e354bd8ede15a6bffc3c2e3d8db5b5a3a6b8fa6f1d"
+    },
+    {
+      "path": "workflow/wf-higgskp-tvc/poster.webp",
+      "size_kb": 109.1,
+      "sha256": "aa495b746b3b984ceb94db780c9f7fc20413db0373e9959ab484d4a9aa66c084"
+    },
+    {
+      "path": "workflow/wf-loupe-4k/loop.mp4",
+      "size_kb": 527.3,
+      "sha256": "cfb545a33a40b2959190b94cdd87f137cb00dd97486f1f55064568745d363150"
+    },
+    {
+      "path": "workflow/wf-loupe-4k/loop.webm",
+      "size_kb": 724.4,
+      "sha256": "0e7f6e3be6230e1920c0cf5d7847279ad6acc1512af2c2d5343738e10df4254c"
+    },
+    {
+      "path": "workflow/wf-loupe-4k/poster.webp",
+      "size_kb": 98.8,
+      "sha256": "a3c58bdbbd2c53975090d816de007f7851306e259d245aa02ad800cc642c5282"
+    },
+    {
+      "path": "workflow/wf-renskp-free/loop.mp4",
+      "size_kb": 434.8,
+      "sha256": "fdff1ae730f4ff032f35fa9fa2e39d8aae1429fa6a06e5b873c3b34c9dbcb048"
+    },
+    {
+      "path": "workflow/wf-renskp-free/loop.webm",
+      "size_kb": 673.5,
+      "sha256": "e101ba5d1a197b8c5f742f7f6ec6f5a658343d002df8317169047384e4924500"
+    },
+    {
+      "path": "workflow/wf-renskp-free/poster.webp",
+      "size_kb": 164.6,
+      "sha256": "9c914c4f041ad2eb6430e5e9466f1ec54972f98cd7fa1af0d4716b4e87b3a860"
+    }
+  ]
+}

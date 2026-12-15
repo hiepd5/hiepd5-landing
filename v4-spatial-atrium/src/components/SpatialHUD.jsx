@@ -1,7 +1,7 @@
-import React, { useEffect, useMemo } from 'react';
+import React, { useEffect } from 'react';
 import { ARCHITECT_DATA, recordBetaSignal } from '../config/architectData';
 import { playHoverTick, playPressPulse } from '../utils/microAudio';
-import Icon, { FX_ICON } from './Icons';
+import Icon from './Icons';
 
 export function KineticBtn({
   href,
@@ -73,70 +73,18 @@ export function KineticBtn({
 export default function SpatialHUD({
   data = ARCHITECT_DATA,
   lang = 'vi',
+  activeIntent = 'render-skp',
+  onSelectIntent,
   onToggleLang,
-  inContentZone = false,
-  activeChapter = 0,
-  onJumpChapter,
   onScrollTop,
-  onScrollPlugins,
-  onScrollGallery,
-  fxMode = 'auto',
-  onSelectFxMode,
   hubOpen = false,
   setHubOpen,
-  overviewOpen = false,
+  faqOpen = false,
+  setFaqOpen,
   setOverviewOpen,
-  activeAnchorId = null,
-  onDismissAnchor,
-  onTriggerNodeAction,
 }) {
-  const { owner, chapters, ui, v6 } = data;
-  const chapterCopy = v6.chapterCopy[activeChapter];
-  const fxIdx = Math.max(0, ui.fxModes.findIndex((m) => m.id === fxMode));
-
-  const activeCard = useMemo(() => {
-    if (!activeAnchorId || inContentZone) return null;
-    if (activeAnchorId.startsWith('mod:')) {
-      const modId = activeAnchorId.slice(4);
-      const item = (data.curiosityNodes || []).find((n) => n.modId === modId);
-      if (!item) return null;
-      return {
-        eyebrow: `${item.code} · ${item.metric}`,
-        title: item.title,
-        desc: item.detail,
-        ctaLabel: item.ctaLabel,
-        fxAction: item.fxAction,
-      };
-    }
-    if (activeAnchorId.startsWith('portal:')) {
-      const pid = activeAnchorId.slice(7);
-      const p = (data.ecosystemPortals || []).find((it) => it.id === pid);
-      if (!p) return null;
-      return {
-        eyebrow: p.badge,
-        title: p.title,
-        desc: p.desc,
-        ctaLabel: p.ctaLabel,
-        url: p.url,
-        fxAction: p.action,
-        signal: `portal_${p.id}`,
-      };
-    }
-    if (activeAnchorId === 'sim:zoning') {
-      const z = ui.zoningTag;
-      return {
-        eyebrow: `${z.code} · ${z.metric}`,
-        title: z.name,
-        desc:
-          lang === 'en'
-            ? 'Spatial reference envelope around the 5-module architectural model.'
-            : 'Khung bao tham chiếu tỷ lệ quanh mô hình 5 lớp mô-đun.',
-        ctaLabel: lang === 'en' ? 'Explore Plugins Below' : 'Xem Plugin bên dưới',
-        fxAction: 'plugins',
-      };
-    }
-    return null;
-  }, [activeAnchorId, inContentZone, data.curiosityNodes, data.ecosystemPortals, ui.zoningTag, lang]);
+  const { owner, ui, v6, showcase } = data;
+  const faqLabel = showcase?.intentHub?.faqBtnLabel || (lang === 'en' ? 'FAQ' : 'Hỏi đáp');
 
   useEffect(() => {
     const handleKey = (e) => {
@@ -144,210 +92,179 @@ export default function SpatialHUD({
       const key = e.key.toLowerCase();
       if ((e.ctrlKey || e.metaKey) && key === 'k') {
         e.preventDefault();
-        setHubOpen((v) => !v);
+        setHubOpen?.((v) => !v);
       } else if (!e.ctrlKey && !e.metaKey && !e.altKey && key === 'o') {
-        setOverviewOpen((v) => !v);
+        setOverviewOpen?.((v) => !v);
       } else if (!e.ctrlKey && !e.metaKey && !e.altKey && key === 'l') {
-        onToggleLang();
+        onToggleLang?.();
       } else if (e.key === 'Escape') {
-        setHubOpen(false);
-        onDismissAnchor?.();
+        setHubOpen?.(false);
+        setFaqOpen?.(false);
       }
     };
     window.addEventListener('keydown', handleKey);
     return () => window.removeEventListener('keydown', handleKey);
-  }, [setHubOpen, setOverviewOpen, onToggleLang, onDismissAnchor]);
+  }, [setHubOpen, setFaqOpen, setOverviewOpen, onToggleLang]);
 
   return (
     <>
-      {!inContentZone && <div className="viewport-vignette" aria-hidden="true" />}
+      <header className="v12-flat-header">
+        <div className="v12-header-inner">
+          <div className="v12-header-left">
+            <button
+              type="button"
+              className="v12-brand-btn"
+              onClick={onScrollTop}
+              aria-label={v6.nav.top}
+            >
+              <span className="v12-brand-emblem">
+                <Icon name="cube" size={18} />
+              </span>
+              <span className="v12-brand-serif">{owner.brand}</span>
+            </button>
 
-      {/* 1. APPLE GLASS NAV BAR */}
-      <header className="nav-bar">
-        <button type="button" className="nav-logo" onClick={onScrollTop} aria-label={v6.nav.top}>
-          <span className="nav-logo-mark">HD5</span>
-          <span className="nav-logo-name">{owner.brand}</span>
-        </button>
+            {/* SINGLE UNIFIED 3-INTENT NAV (EDITORIAL SERIF/SANS HARMONY) */}
+            <nav className="v11-unified-tabs is-v12-airy" role="tablist" aria-label="Primary Intent Navigation">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeIntent === 'render-skp'}
+                className={`v11-dock-tab is-v12-tab ${activeIntent === 'render-skp' ? 'is-active' : ''}`}
+                onPointerEnter={playHoverTick}
+                onClick={() => {
+                  playPressPulse();
+                  onSelectIntent?.('render-skp');
+                }}
+              >
+                <span>{v6.nav.renderSkp || 'Render SKP'}</span>
+              </button>
 
-        <nav className="nav-links" aria-label="Primary">
-          <button type="button" className="nav-link" onClick={onScrollPlugins}>
-            {v6.nav.plugins}
-          </button>
-          <button type="button" className="nav-link" onClick={onScrollGallery}>
-            {v6.nav.gallery}
-          </button>
-          <button
-            type="button"
-            className={`nav-link ${overviewOpen ? 'is-active' : ''}`}
-            onClick={() => setOverviewOpen((v) => !v)}
-            title={ui.overviewTitle}
-          >
-            {v6.nav.projects}
-          </button>
-          <button
-            type="button"
-            className={`nav-link ${hubOpen ? 'is-active' : ''}`}
-            onClick={() => setHubOpen(true)}
-            title={ui.menuTitle}
-          >
-            {v6.nav.ecosystem}
-          </button>
-        </nav>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeIntent === 'mapskp'}
+                className={`v11-dock-tab is-v12-tab ${activeIntent === 'mapskp' ? 'is-active' : ''}`}
+                onPointerEnter={playHoverTick}
+                onClick={() => {
+                  playPressPulse();
+                  onSelectIntent?.('mapskp');
+                }}
+              >
+                <span>{v6.nav.mapSkp || 'MapSKP'}</span>
+              </button>
 
-        <div className="nav-actions">
-          <button
-            type="button"
-            className="lang-switch"
-            onClick={() => {
-              playPressPulse();
-              onToggleLang();
-            }}
-            title={ui.langSwitchTitle}
-            aria-label={ui.langSwitchTitle}
-          >
-            <span className={lang === 'vi' ? 'is-on' : ''}>VI</span>
-            <span className={lang === 'en' ? 'is-on' : ''}>EN</span>
-          </button>
-          <KineticBtn
-            variant="accent"
-            href={owner.directChatUrl}
-            onClick={() => recordBetaSignal('contact_click')}
-            title={v6.nav.contact}
-          >
-            {v6.nav.contact}
-          </KineticBtn>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeIntent === 'about'}
+                className={`v11-dock-tab is-v12-tab ${activeIntent === 'about' ? 'is-active' : ''}`}
+                onPointerEnter={playHoverTick}
+                onClick={() => {
+                  playPressPulse();
+                  onSelectIntent?.('about');
+                }}
+              >
+                <span>{lang === 'en' ? 'Arch. HiepD5' : 'KTS. HiệpD5'}</span>
+              </button>
+
+              <button
+                type="button"
+                className={`v11-dock-tab is-v12-tab is-faq-link ${faqOpen ? 'is-active' : ''}`}
+                onPointerEnter={playHoverTick}
+                onClick={() => {
+                  playPressPulse();
+                  recordBetaSignal('faq_modal_open');
+                  setFaqOpen?.((v) => !v);
+                }}
+              >
+                <span>{faqLabel}</span>
+              </button>
+
+              <a
+                href="#workflow-reels"
+                className="v11-dock-tab is-v12-tab is-faq-link"
+                onPointerEnter={playHoverTick}
+                onClick={() => {
+                  playPressPulse();
+                  recordBetaSignal('nav_workflow_scroll');
+                }}
+              >
+                <span>Workflow</span>
+              </a>
+
+              <a
+                href="/blog/"
+                className="v11-dock-tab is-v12-tab is-faq-link"
+                onPointerEnter={playHoverTick}
+                onClick={() => {
+                  playPressPulse();
+                  recordBetaSignal('nav_blog_open');
+                }}
+              >
+                <span>{lang === 'en' ? 'Guides' : 'Hướng dẫn'}</span>
+              </a>
+            </nav>
+          </div>
+
+          <div className="v12-header-right">
+            <a
+              href={owner.directChatUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="v12-cobalt-nav-btn"
+              onClick={() => recordBetaSignal('contact_click')}
+            >
+              <Icon name="user" size={14} />
+              <span>{v6.nav.contact}</span>
+            </a>
+
+            <button
+              type="button"
+              className="v12-lang-pill"
+              onClick={() => {
+                playPressPulse();
+                onToggleLang?.();
+              }}
+              title={ui.langSwitchTitle}
+              aria-label={ui.langSwitchTitle}
+            >
+              <Icon name="globe" size={13} />
+              <span>{lang === 'vi' ? 'VN' : 'EN'}</span>
+            </button>
+          </div>
         </div>
       </header>
 
-      {/* 2. HERO (CH.01) / CHAPTER COPY (CH.02–05) */}
-      <section className={`story-copy ${inContentZone ? 'is-hidden' : ''}`} aria-live="polite">
-        {activeChapter === 0 || !chapterCopy ? (
-          <div className="hero-block" key={`hero-${lang}`}>
-            <h1 className="hero-headline">
-              {v6.hero.lines.map((line) => (
-                <span key={line} className="hero-line">
-                  {line}
-                </span>
-              ))}
-            </h1>
-            <p className="hero-sub">{v6.hero.sub}</p>
-            <div className="hero-ctas">
-              <KineticBtn variant="accent" onClick={onScrollPlugins}>
-                {v6.hero.primary}
-              </KineticBtn>
-              <KineticBtn
-                variant="link"
-                trailingIcon="chevronRight"
-                onClick={() => setOverviewOpen(true)}
-              >
-                {v6.hero.secondary}
-              </KineticBtn>
-            </div>
-          </div>
-        ) : (
-          <div className="chapter-copy" key={`ch-${activeChapter}-${lang}`}>
-            <span className="chapter-index">
-              {chapters[activeChapter].index} / {String(chapters.length).padStart(2, '0')}
-            </span>
-            <h2 className="chapter-title">{chapterCopy.title}</h2>
-            <p className="chapter-sub">{chapterCopy.sub}</p>
-          </div>
-        )}
-      </section>
-
-      {/* 3. CHAPTER PAGER (RIGHT EDGE) */}
-      <nav className={`pager-dots ${inContentZone ? 'is-hidden' : ''}`} aria-label="Chapters">
-        {chapters.map((ch, idx) => (
-          <button
-            key={ch.id}
-            type="button"
-            className={`pager-dot ${idx === activeChapter ? 'is-active' : ''}`}
-            onClick={() => onJumpChapter(idx)}
-            aria-label={`${ch.index} ${ch.title}`}
-            title={`${ch.index} · ${ch.title}`}
-          >
-            <span />
-          </button>
-        ))}
-      </nav>
-
-      {/* 4. SEGMENTED FX CONTROL */}
-      <footer className={`fx-dock ${inContentZone ? 'is-hidden' : ''}`}>
-        <div
-          className="segmented"
-          role="group"
-          aria-label="Core Model Effects"
-          style={{ '--seg-i': fxIdx }}
+      {/* CUTE FLOATING COBALT QUICK-CHAT PILLS (BOTTOM-RIGHT) */}
+      <div className="v12-floating-socials">
+        <a
+          href={owner.fbGroup}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="v12-float-circle"
+          title={
+            lang === 'en'
+              ? 'HD5studio — ArchViz & Planning Plugin Group'
+              : 'Group HD5studio — Plugin Render Kiến Trúc & Quy Hoạch'
+          }
+          onClick={() => recordBetaSignal('floating_fb_click')}
         >
-          <span className="seg-indicator" aria-hidden="true" />
-          {ui.fxModes.map((m) => {
-            const isAct = fxMode === m.id;
-            return (
-              <KineticBtn
-                key={m.id}
-                variant="seg"
-                className="seg-btn"
-                active={isAct}
-                icon={FX_ICON[m.id]}
-                onClick={() => onSelectFxMode(isAct && m.id !== 'auto' ? 'auto' : m.id)}
-                title={m.title}
-                ariaLabel={m.title}
-              >
-                {m.label}
-              </KineticBtn>
-            );
-          })}
-        </div>
-      </footer>
+          <Icon name="layers" size={17} />
+        </a>
+        <a
+          href={owner.directChatUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="v12-float-circle is-primary"
+          title={lang === 'en' ? `Chat: ${owner.displayPhone}` : `Zalo Chính Chủ: ${owner.phone}`}
+          onClick={() => recordBetaSignal('floating_zalo_click')}
+        >
+          <Icon name="phone" size={17} />
+        </a>
+      </div>
 
-      {/* 5. SPATIAL CARD (ONLY WHEN A HOTSPOT IS CLICKED) */}
-      {activeCard && (
-        <aside className="spatial-card" onPointerDown={(e) => e.stopPropagation()}>
-          <div className="spatial-card-top">
-            <span className="spatial-card-eyebrow">{activeCard.eyebrow}</span>
-            <button
-              type="button"
-              className="icon-circle"
-              onClick={onDismissAnchor}
-              aria-label={ui.closeBtn}
-            >
-              <Icon name="close" size={14} />
-            </button>
-          </div>
-          <h3 className="spatial-card-title">{activeCard.title}</h3>
-          <p className="spatial-card-desc">{activeCard.desc}</p>
-          {activeCard.url ? (
-            <a
-              href={activeCard.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-link"
-              onPointerEnter={playHoverTick}
-              onClick={() => recordBetaSignal(activeCard.signal || 'holo_link')}
-            >
-              {activeCard.ctaLabel}
-              <Icon name="arrowUpRight" size={14} />
-            </a>
-          ) : (
-            <button
-              type="button"
-              className="text-link"
-              onPointerEnter={playHoverTick}
-              onClick={() => {
-                playPressPulse();
-                onTriggerNodeAction?.(activeCard.fxAction);
-              }}
-            >
-              {activeCard.ctaLabel}
-              <Icon name="chevronRight" size={14} />
-            </button>
-          )}
-        </aside>
-      )}
-
-      {/* 6. ECOSYSTEM HUB (CTRL+K) */}
       {hubOpen && (
-        <div className="hub-modal-backdrop" onClick={() => setHubOpen(false)}>
+        <div className="hub-modal-backdrop" onClick={() => setHubOpen?.(false)}>
           <div
             className="hub-modal-panel"
             role="dialog"
@@ -359,7 +276,7 @@ export default function SpatialHUD({
               <button
                 type="button"
                 className="icon-circle"
-                onClick={() => setHubOpen(false)}
+                onClick={() => setHubOpen?.(false)}
                 aria-label={ui.closeBtn}
               >
                 <Icon name="close" size={14} />
@@ -375,13 +292,13 @@ export default function SpatialHUD({
                   onClick={
                     c.action === 'openOverview'
                       ? () => {
-                          setHubOpen(false);
-                          setOverviewOpen(true);
+                          setHubOpen?.(false);
+                          setOverviewOpen?.(true);
                         }
                       : c.action === 'scrollPlugins'
                         ? () => {
-                            setHubOpen(false);
-                            onScrollPlugins?.();
+                            setHubOpen?.(false);
+                            onSelectIntent?.('render-skp');
                           }
                         : () => recordBetaSignal('hub_click')
                   }

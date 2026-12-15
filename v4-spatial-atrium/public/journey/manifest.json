@@ -1,0 +1,86 @@
+{
+  "version": "7.0.0",
+  "stations": {
+    "sc-01": {
+      "image": "/journey/stations/sc-01.webp",
+      "depth": "/journey/stations/sc-01-depth.webp",
+      "meanRgb": [
+        148,
+        153,
+        153
+      ],
+      "kb": 581.8
+    },
+    "sc-02": {
+      "image": "/journey/stations/sc-02.webp",
+      "depth": "/journey/stations/sc-02-depth.webp",
+      "meanRgb": [
+        149,
+        145,
+        145
+      ],
+      "kb": 463.2
+    },
+    "sc-03": {
+      "image": "/journey/stations/sc-03.webp",
+      "depth": "/journey/stations/sc-03-depth.webp",
+      "meanRgb": [
+        115,
+        104,
+        97
+      ],
+      "kb": 382.7
+    },
+    "sc-04": {
+      "image": "/journey/stations/sc-04.webp",
+      "depth": "/journey/stations/sc-04-depth.webp",
+      "meanRgb": [
+        95,
+        87,
+        75
+      ],
+      "kb": 604.4
+    },
+    "sc-05": {
+      "image": "/journey/stations/sc-05.webp",
+      "depth": "/journey/stations/sc-05-depth.webp",
+      "meanRgb": [
+        124,
+        127,
+        128
+      ],
+      "kb": 543.3
+    }
+  },
+  "transitions": {
+    "t-01-02": {
+      "dir": "/journey/transitions/t-01-02",
+      "count": 64,
+      "from": "sc-01",
+      "to": "sc-02",
+      "totalKb": 5801.1
+    },
+    "t-02-03": {
+      "dir": "/journey/transitions/t-02-03",
+      "count": 64,
+      "from": "sc-02",
+      "to": "sc-03",
+      "totalKb": 5794.7
+    },
+    "t-03-04": {
+      "dir": "/journey/transitions/t-03-04",
+      "count": 64,
+      "from": "sc-03",
+      "to": "sc-04",
+      "totalKb": 4652.7
+    },
+    "t-04-05": {
+      "dir": "/journey/transitions/t-04-05",
+      "count": 64,
+      "from": "sc-04",
+      "to": "sc-05",
+      "totalKb": 6069.4
+    }
+  },
+  "totalTransitionMb": 21.79
+}

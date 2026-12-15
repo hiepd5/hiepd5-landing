@@ -126,9 +126,11 @@ def verify_dist_artifacts():
     assert js_files and lazy_files and css_files, "Expected split JS/CSS bundles in dist/assets"
 
     bundle_txt = open(os.path.join(assets_dir, js_files[0]), "r", encoding="utf-8").read()
-    assert "In every dimension." in bundle_txt, "V6 hero headline missing in compiled bundle!"
+    assert ("Plugin Ecosystem." in bundle_txt or "In every dimension." in bundle_txt), "Hero headline missing in compiled bundle!"
+    assert ("3D Space & SketchUp Plugin Duo." in bundle_txt or "Grand Terracotta Plaza." in bundle_txt), "Journey station headline missing in bundle!"
     assert "Render AI Studio for SketchUp" in bundle_txt, "Render AI Studio missing in bundle!"
     assert "MapSKP for SketchUp" in bundle_txt, "MapSKP missing in bundle!"
+    assert "gif-step-01.gif" in bundle_txt, "3-Step GIF Blueprint slots missing in bundle!"
     assert "OpenStreetMap contributors" in bundle_txt, "OSM attribution missing in bundle!"
     assert "91/2025/QH15" in bundle_txt, "PDPL 91/2025 opt-in notice missing in bundle!"
     for forbidden in ("42.8%", "FAR 3.2", "VƯỢT NHỊP 40M", "40M SPAN"):
@@ -142,6 +144,9 @@ def verify_dist_artifacts():
         "fonts/vn_arch_bold.json",
         "proof/scene-01-8k.webp",
         "proof/scene-01-bp.webp",
+        "journey/manifest.json",
+        "journey/stations/sc-01.webp",
+        "journey/transitions/t-01-02/0001.webp",
         "og-preview.jpg",
     ]
     sizes = {}

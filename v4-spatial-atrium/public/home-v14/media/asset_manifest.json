@@ -1,0 +1,182 @@
+{
+  "items": {
+    "reel-01-hotel.mp4": {
+      "source": "hd5_master",
+      "kb": 730.98
+    },
+    "reel-02-skybridge.mp4": {
+      "source": "hd5_master",
+      "kb": 736.63
+    },
+    "reel-03-courtyard.mp4": {
+      "source": "hd5_master",
+      "kb": 716.67
+    },
+    "reel-04-colonnade.mp4": {
+      "source": "hd5_master",
+      "kb": 724.43
+    },
+    "bgm-01-spatial-cinema.mp3": {
+      "source": "clean_ip_library",
+      "kb": 516.17
+    },
+    "bgm-02-felt-piano.mp3": {
+      "source": "clean_ip_library",
+      "kb": 516.17
+    },
+    "hero-16x9.webp": {
+      "source": "fallback",
+      "width": 1600,
+      "height": 900,
+      "kb": 113.0
+    },
+    "hero-9x16.webp": {
+      "source": "fallback",
+      "width": 720,
+      "height": 1280,
+      "kb": 85.02
+    },
+    "proof-01-raw.webp": {
+      "source": "custom",
+      "width": 1600,
+      "height": 900,
+      "kb": 106.63
+    },
+    "proof-01-4k.webp": {
+      "source": "custom",
+      "width": 1600,
+      "height": 900,
+      "kb": 141.28
+    },
+    "proof-02-raw.webp": {
+      "source": "fallback",
+      "width": 1600,
+      "height": 900,
+      "kb": 86.46
+    },
+    "proof-02-4k.webp": {
+      "source": "fallback",
+      "width": 1600,
+      "height": 900,
+      "kb": 134.86
+    },
+    "proof-03-raw.webp": {
+      "source": "fallback",
+      "width": 1600,
+      "height": 900,
+      "kb": 110.57
+    },
+    "proof-03-4k.webp": {
+      "source": "fallback",
+      "width": 1600,
+      "height": 900,
+      "kb": 158.55
+    },
+    "plugin-mapskp.webp": {
+      "source": "fallback",
+      "width": 1200,
+      "height": 750,
+      "kb": 70.42
+    },
+    "plugin-higgskp.webp": {
+      "source": "custom",
+      "width": 1280,
+      "height": 800,
+      "kb": 133.21
+    },
+    "plugin-renskp.webp": {
+      "source": "custom",
+      "width": 1280,
+      "height": 800,
+      "kb": 86.59
+    },
+    "plate-01.webp": {
+      "source": "custom",
+      "width": 900,
+      "height": 1200,
+      "kb": 97.36
+    },
+    "plate-02.webp": {
+      "source": "custom",
+      "width": 900,
+      "height": 1200,
+      "kb": 113.57
+    },
+    "plate-03.webp": {
+      "source": "custom",
+      "width": 900,
+      "height": 1200,
+      "kb": 99.6
+    },
+    "plate-04.webp": {
+      "source": "custom",
+      "width": 900,
+      "height": 1200,
+      "kb": 106.99
+    },
+    "plate-05.webp": {
+      "source": "custom",
+      "width": 900,
+      "height": 1200,
+      "kb": 93.56
+    },
+    "kts-portrait.webp": {
+      "source": "fallback",
+      "width": 800,
+      "height": 1000,
+      "kb": 15.12
+    }
+  },
+  "hero_has_video": true,
+  "hero_primary_video": "/home-v14/media/reel-01-hotel.mp4",
+  "reel_clips": [
+    {
+      "id": "01",
+      "src": "/home-v14/media/reel-01-hotel.mp4",
+      "label_vi": "01 · Sảnh Hotel 5★",
+      "label_en": "01 · 5★ Hotel Arrival",
+      "kb": 730.98,
+      "source": "hd5_master"
+    },
+    {
+      "id": "02",
+      "src": "/home-v14/media/reel-02-skybridge.mp4",
+      "label_vi": "02 · Đại lộ Tháp đôi",
+      "label_en": "02 · Twin-Tower Axis",
+      "kb": 736.63,
+      "source": "hd5_master"
+    },
+    {
+      "id": "03",
+      "src": "/home-v14/media/reel-03-courtyard.mp4",
+      "label_vi": "03 · Sân nước Emerald",
+      "label_en": "03 · Emerald Courtyard",
+      "kb": 716.67,
+      "source": "hd5_master"
+    },
+    {
+      "id": "04",
+      "src": "/home-v14/media/reel-04-colonnade.mp4",
+      "label_vi": "04 · Hành lang Vòm 4K",
+      "label_en": "04 · Vaulted Colonnade",
+      "kb": 724.43,
+      "source": "hd5_master"
+    }
+  ],
+  "bgm_tracks": [
+    {
+      "id": "01",
+      "src": "/home-v14/media/bgm-01-spatial-cinema.mp3",
+      "title": "Spatial Cinema · Cello & Piano",
+      "kb": 516.17,
+      "source": "clean_ip_library"
+    },
+    {
+      "id": "02",
+      "src": "/home-v14/media/bgm-02-felt-piano.mp3",
+      "title": "Monograph · Felt Piano",
+      "kb": 516.17,
+      "source": "clean_ip_library"
+    }
+  ]
+}

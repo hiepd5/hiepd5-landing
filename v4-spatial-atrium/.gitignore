@@ -8,3 +8,7 @@ __pycache__/
 *.pyc
 *.pyd
 raw_drop/*.glb
+public/journey/transitions/
+public/downloads/HiggSkp*.rbz
+public/downloads/*.exe
+public/downloads/*.zip

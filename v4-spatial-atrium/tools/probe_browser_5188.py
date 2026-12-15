@@ -12,9 +12,9 @@ import urllib.request
 
 CHROME = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT_DIR = os.path.join(tempfile.gettempdir(), "hd5_v5_e2e_shots")
-PROFILE_DIR = os.path.join(tempfile.gettempdir(), "hd5_v5_cdp_profile")
-CDP_PORT = 9348
+OUT_DIR = os.path.join(tempfile.gettempdir(), "hd5_v7_e2e_shots")
+PROFILE_DIR = os.path.join(tempfile.gettempdir(), "hd5_v7_cdp_profile")
+CDP_PORT = 9349
 
 
 class MiniCDP:
@@ -173,68 +173,111 @@ def main():
         cdp.call("Page.enable")
         cdp.call("Runtime.enable")
         cdp.call("Log.enable")
-        cdp.call("Emulation.setDeviceMetricsOverride", {"width": 1440, "height": 900, "deviceScaleFactor": 1, "mobile": False})
+        cdp.call(
+            "Emulation.setDeviceMetricsOverride",
+            {"width": 1440, "height": 900, "deviceScaleFactor": 1, "mobile": False},
+        )
 
-        # 1. Boot into V6 Spatial Pro state (hero headline, 5 hotspots, 0 cards, 5 segmented FX)
+        # 1. Boot into V7 Cinematic Spatial Journey (Station 01 + 3D Rigged Character + 3D Maquette Prop)
         cdp.call("Page.navigate", {"url": "http://localhost:5188/"})
-        cdp.drain(3.6)
+        cdp.drain(3.8)
 
         boot_state = cdp.eval_js(
             """(() => {
-              const canvas = document.querySelector('.webgl-stage-fixed canvas');
+              const bd = document.querySelector('.journey-backdrop-canvas');
+              const gl = document.querySelector('.journey-webgl-overlay canvas');
               const loader = document.getElementById('hd5-boot-loader');
               return {
-                hasCanvas: Boolean(canvas && canvas.width > 0 && canvas.height > 0),
+                hasBackdropCanvas: Boolean(bd && bd.width > 0 && bd.height > 0),
+                hasWebglCanvas: Boolean(gl && gl.width > 0 && gl.height > 0),
                 loaderGone: !loader || getComputedStyle(loader).opacity === '0',
-                heroHeadline: document.querySelector('.hero-headline')?.textContent || '',
+                journeyTitle: document.querySelector('.journey-title')?.textContent || '',
                 navBar: Boolean(document.querySelector('.nav-bar')),
+                modeSwitchBtn: Boolean(document.querySelector('.stage-mode-switch')),
+                povSwitchBtn: Boolean(document.querySelector('.pov-mode-switch')),
                 hotspots: document.querySelectorAll('.hotspot').length,
                 openCards: document.querySelectorAll('.spatial-card').length,
-                segButtons: document.querySelectorAll('.segmented .seg-btn').length,
-                emojiFree: !/[\\u2600-\\u27BF\\u{1F300}-\\u{1FAFF}]/u.test(document.querySelector('.nav-bar')?.textContent + document.querySelector('.fx-dock')?.textContent),
-                bodyFont: getComputedStyle(document.body).fontFamily.slice(0, 60)
+                segButtons: document.querySelectorAll('.journey-segmented .seg-btn').length,
+                emojiFree: !/[\\u2600-\\u27BF\\u{1F300}-\\u{1FAFF}]/u.test(
+                  (document.querySelector('.nav-bar')?.textContent || '') +
+                  (document.querySelector('.fx-dock')?.textContent || '')
+                ),
               };
             })()"""
         )
-        s1 = cdp.screenshot("shot_01_v6_hero.png")
+        s1 = cdp.screenshot("shot_01_v7_journey_sc01.png")
 
-        # 2. Click hotspot (Spiral core) -> opens single Spatial Card
-        cdp.eval_js("document.querySelectorAll('.hotspot')[3]?.click()")
-        cdp.drain(0.7)
-        click_state = cdp.eval_js(
-            """(() => ({
-              openCards: document.querySelectorAll('.spatial-card').length,
-              cardTitle: document.querySelector('.spatial-card-title')?.textContent || ''
-            }))()"""
-        )
-        s2 = cdp.screenshot("shot_02_v6_card.png")
+        # 2. Simulate continuous mouse-wheel scroll into Transition t-01-02 (active walk stride + PortalWarpFX)
+        for ratio in (0.04, 0.08, 0.11, 0.135):
+            cdp.eval_js(
+                f"""(() => {{
+                  const sp = document.querySelector('.scroll-spatial-spacer');
+                  const span = Math.max(1, (sp ? sp.offsetHeight : 3600) - innerHeight);
+                  window.scrollTo({{ top: span * {ratio}, behavior: 'instant' }});
+                }})()"""
+            )
+            cdp.drain(0.18)
+        s2 = cdp.screenshot("shot_02_v7_scrub_transition.png")
 
-        # 3. Trigger X-Ray from card CTA, dismiss card
-        cdp.eval_js("document.querySelector('.spatial-card .text-link')?.click()")
-        cdp.drain(0.2)
-        cdp.eval_js("window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))")
-        cdp.drain(1.1)
-        s3 = cdp.screenshot("shot_03_v6_xray.png")
-
-        # 4. Five-layer explode via segmented control (#2)
-        cdp.eval_js("document.querySelectorAll('.segmented .seg-btn')[2]?.click()")
-        cdp.drain(1.4)
-        s4 = cdp.screenshot("shot_04_v6_explode.png")
-
-        # 5. Laser slice via segmented control (#3)
-        cdp.eval_js("document.querySelectorAll('.segmented .seg-btn')[3]?.click()")
-        cdp.drain(1.2)
-        s5 = cdp.screenshot("shot_05_v6_laser.png")
-
-        # 6. Back to auto, scroll to #plugins (Apple Bento Showcase) & verify WebGL auto-sleep + PDPL opt-in
-        cdp.eval_js("document.querySelectorAll('.segmented .seg-btn')[0]?.click()")
+        # 3. Arrive at Station 03 (Sunset Colonnade) & click 3D MapSKP Prop Hotspot
         cdp.eval_js(
             """(() => {
               const sp = document.querySelector('.scroll-spatial-spacer');
-              window.scrollTo({ top: (sp ? sp.offsetHeight : 1800) + 24, behavior: 'instant' });
+              const span = Math.max(1, (sp ? sp.offsetHeight : 3600) - innerHeight);
+              window.scrollTo({ top: span * 0.505, behavior: 'instant' });
+            })()"""
+        )
+        cdp.drain(1.3)
+        cdp.eval_js("document.querySelector('.hotspot')?.click()")
+        cdp.drain(0.6)
+        sc03_state = cdp.eval_js(
+            """(() => ({
+              journeyTitle: document.querySelector('.journey-title')?.textContent || '',
+              openCards: document.querySelectorAll('.spatial-card').length,
+              cardTitle: document.querySelector('.spatial-card-title')?.textContent || '',
+            }))()"""
+        )
+        s3 = cdp.screenshot("shot_03_v7_station_sc03_sunset.png")
+
+        # 4. Dismiss card & arrive at Station 04 (Multi-Level Atrium Skybridge)
+        cdp.eval_js("window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))")
+        cdp.eval_js(
+            """(() => {
+              const sp = document.querySelector('.scroll-spatial-spacer');
+              const span = Math.max(1, (sp ? sp.offsetHeight : 3600) - innerHeight);
+              window.scrollTo({ top: span * 0.755, behavior: 'instant' });
             })()"""
         )
         cdp.drain(1.2)
+        s4 = cdp.screenshot("shot_04_v7_station_sc04_atrium.png")
+
+        # 5. Toggle to 5-Layer Architectural Maquette mode & trigger 5-Layer Explode
+        cdp.eval_js("window.scrollTo({ top: 0, behavior: 'instant' })")
+        cdp.drain(0.4)
+        cdp.eval_js("document.querySelector('.stage-mode-switch')?.click()")
+        cdp.drain(1.2)
+        cdp.eval_js("document.querySelectorAll('.segmented .seg-btn')[2]?.click()")
+        cdp.drain(1.3)
+        maquette_state = cdp.eval_js(
+            """(() => ({
+              hasHeroHeadline: Boolean(document.querySelector('.hero-headline')),
+              hotspots: document.querySelectorAll('.hotspot').length,
+            }))()"""
+        )
+        s5 = cdp.screenshot("shot_05_v7_maquette_toggle.png")
+
+        # Switch back to V7 Journey mode, then scroll down to #plugins
+        cdp.eval_js("document.querySelector('.stage-mode-switch')?.click()")
+        cdp.drain(0.8)
+
+        # 6. Scroll to #plugins (Apple Bento Showcase) & verify 0%-GPU sleep + PDPL opt-in
+        cdp.eval_js(
+            """(() => {
+              const sp = document.querySelector('.scroll-spatial-spacer');
+              window.scrollTo({ top: (sp ? sp.offsetHeight : 3600) + 28, behavior: 'instant' });
+            })()"""
+        )
+        cdp.drain(1.1)
         plugins_state = cdp.eval_js(
             """(() => {
               const cb = document.querySelector('.beta-consent-checkbox');
@@ -245,50 +288,60 @@ def main():
                 hasOsmBadge: (document.querySelector('#plugins')?.textContent || '').includes('OpenStreetMap'),
                 betaCheckboxExists: Boolean(cb),
                 betaCheckboxUnchecked: Boolean(cb && cb.checked === false),
-                galleryCards: document.querySelectorAll('.gallery-card').length
+                renderScenePills: document.querySelectorAll('.bento-scene-pill:not(.is-layer)').length,
+                mapGisLayerPills: document.querySelectorAll('.bento-scene-pill.is-layer').length,
+                galleryCards: document.querySelectorAll('.gallery-card').length,
+                emptyPlaceholders: document.querySelectorAll('.gallery-placeholder').length,
               };
             })()"""
         )
-        s6 = cdp.screenshot("shot_06_v61_plugins.png")
+        s6 = cdp.screenshot("shot_06_v7_plugins.png")
 
         # 6b. Scroll to #gallery Bento Grid
         cdp.eval_js("document.getElementById('gallery')?.scrollIntoView({ behavior: 'instant', block: 'start' })")
         cdp.drain(0.9)
-        s6b = cdp.screenshot("shot_06b_v61_gallery.png")
+        s6b = cdp.screenshot("shot_06b_v7_gallery.png")
 
-        # 7. Footer (apple.com style)
+        # 7. Footer Colophon
         cdp.eval_js("window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' })")
-        cdp.drain(1.0)
+        cdp.drain(0.9)
         footer_state = cdp.eval_js(
             """(() => ({
               dockHidden: Boolean(document.querySelector('.fx-dock.is-hidden')),
               authorName: document.querySelector('.footer-name')?.textContent || '',
               linksCount: document.querySelectorAll('.footer-link').length,
-              sourcesCount: document.querySelectorAll('.footer-source').length
+              sourcesCount: document.querySelectorAll('.footer-source').length,
             }))()"""
         )
-        s7 = cdp.screenshot("shot_07_v6_footer.png")
+        s7 = cdp.screenshot("shot_07_v7_footer.png")
 
-        # 8. Mobile 390x844 hero (1-Pass Lite GPU, 0 floating HTML hotspots)
-        cdp.call("Emulation.setDeviceMetricsOverride", {"width": 390, "height": 844, "deviceScaleFactor": 2, "mobile": True})
+        # 8. Mobile 390x844 V7 Cinematic Journey (1-Pass Lite GPU, 0 floating HTML hotspots, clean layout)
+        cdp.call(
+            "Emulation.setDeviceMetricsOverride",
+            {"width": 390, "height": 844, "deviceScaleFactor": 2, "mobile": True},
+        )
         cdp.eval_js("window.scrollTo({ top: 0, behavior: 'instant' })")
         cdp.call("Page.reload")
-        cdp.drain(3.6)
+        cdp.drain(3.8)
         mobile_state = cdp.eval_js(
             """(() => ({
-              heroHeadline: document.querySelector('.hero-headline')?.textContent || '',
+              journeyTitle: document.querySelector('.journey-title')?.textContent || '',
               hotspotsOnMobile: document.querySelectorAll('.hotspot').length,
-              segButtons: document.querySelectorAll('.segmented .seg-btn').length,
-              overflowX: document.documentElement.scrollWidth > innerWidth
+              segButtons: document.querySelectorAll('.journey-segmented .seg-btn').length,
+              mobileHubBtnVisible: Boolean(
+                document.querySelector('.nav-mobile-hub-btn') &&
+                getComputedStyle(document.querySelector('.nav-mobile-hub-btn')).display !== 'none'
+              ),
+              overflowX: document.documentElement.scrollWidth > innerWidth,
             }))()"""
         )
-        s8 = cdp.screenshot("shot_08_v61_mobile_hero.png")
+        s8 = cdp.screenshot("shot_08_v7_mobile_journey.png")
 
-        # 9. Mobile 390x844 scrolled into #plugins Bento Showcase (WebGL sleeping = 0% GPU)
+        # 9. Mobile 390x844 scrolled into #plugins Bento Showcase (0%-GPU sleep)
         cdp.eval_js(
             """(() => {
               const sp = document.querySelector('.scroll-spatial-spacer');
-              window.scrollTo({ top: (sp ? sp.offsetHeight : 1500) + 20, behavior: 'instant' });
+              window.scrollTo({ top: (sp ? sp.offsetHeight : 2400) + 24, behavior: 'instant' });
             })()"""
         )
         cdp.drain(1.0)
@@ -296,10 +349,10 @@ def main():
             """(() => ({
               canvasSleeping: Boolean(document.querySelector('.webgl-stage-fixed.is-sleeping')),
               overflowX: document.documentElement.scrollWidth > innerWidth,
-              pluginCards: document.querySelectorAll('.plugin-bento-card').length
+              pluginCards: document.querySelectorAll('.plugin-bento-card').length,
             }))()"""
         )
-        s9 = cdp.screenshot("shot_09_v61_mobile_plugins.png")
+        s9 = cdp.screenshot("shot_09_v7_mobile_plugins.png")
 
         errors = []
         for ev in cdp.events:
@@ -318,29 +371,36 @@ def main():
         summary = {
             "errors_count": len(errors),
             "errors": errors,
-            "boot_v6": boot_state,
-            "hotspot_click": click_state,
+            "boot_v7_journey": boot_state,
+            "station_03_click": sc03_state,
+            "maquette_toggle": maquette_state,
             "plugins_bento": plugins_state,
             "footer": footer_state,
-            "mobile_hero": mobile_state,
+            "mobile_journey": mobile_state,
             "mobile_plugins": mobile_plugins_state,
             "screenshots": [s1, s2, s3, s4, s5, s6, s6b, s7, s8, s9],
         }
         print(json.dumps(summary, indent=2, ensure_ascii=False))
         if (
             errors
-            or not boot_state.get("hasCanvas")
+            or not boot_state.get("hasBackdropCanvas")
+            or not boot_state.get("hasWebglCanvas")
             or boot_state.get("openCards") != 0
-            or boot_state.get("hotspots") != 5
+            or boot_state.get("hotspots") != 1
             or boot_state.get("segButtons") != 5
-            or click_state.get("openCards") != 1
+            or sc03_state.get("openCards") != 1
+            or not maquette_state.get("hasHeroHeadline")
             or not plugins_state.get("canvasSleeping")
             or len(plugins_state.get("pluginTitles", [])) != 2
             or not plugins_state.get("hasOsmBadge")
             or not plugins_state.get("betaCheckboxUnchecked")
+            or plugins_state.get("renderScenePills") != 3
+            or plugins_state.get("mapGisLayerPills") != 4
             or plugins_state.get("galleryCards") != 6
+            or plugins_state.get("emptyPlaceholders") != 0
             or footer_state.get("linksCount") != 6
             or mobile_state.get("hotspotsOnMobile") != 0
+            or not mobile_state.get("mobileHubBtnVisible")
             or mobile_state.get("overflowX")
             or not mobile_plugins_state.get("canvasSleeping")
             or mobile_plugins_state.get("overflowX")

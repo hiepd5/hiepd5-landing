@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08090c">
+  <title>MapSKP for SketchUp: Xuất Bản Đồ Hiện Trạng &amp; Khối Đô Thị 3D Chỉ 1 Click | HiepD5 Blog</title>
+  <meta name="description" content="Hướng dẫn anh em KTS xuất địa hình 3D, ranh giới đường giao thông và khối công trình hiện trạng 600x600m chuẩn tỷ lệ 1:1 vào SketchUp chỉ trong 45 giây.">
+  <link rel="canonical" href="https://hiepd5.com/blog/mapskp-for-sketchup-xuat-ban-do-3d-1-click/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="MapSKP for SketchUp: Xuất Bản Đồ Hiện Trạng &amp; Khối Đô Thị 3D Chỉ 1 Click">
+  <meta property="og:description" content="Hướng dẫn anh em KTS xuất địa hình 3D, ranh giới đường giao thông và khối công trình hiện trạng 600x600m chuẩn tỷ lệ 1:1 vào SketchUp chỉ trong 45 giây.">
+  <meta property="og:url" content="https://hiepd5.com/blog/mapskp-for-sketchup-xuat-ban-do-3d-1-click/">
+  <meta property="og:image" content="https://hiepd5.com/og-preview.jpg">
+  <link rel="stylesheet" href="/blog/blog.css">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "MapSKP for SketchUp: Xuất Bản Đồ Hiện Trạng & Khối Đô Thị 3D Chỉ 1 Click",
+  "description": "Hướng dẫn anh em KTS xuất địa hình 3D, ranh giới đường giao thông và khối công trình hiện trạng 600x600m chuẩn tỷ lệ 1:1 vào SketchUp chỉ trong 45 giây.",
+  "datePublished": "2026-12-04",
+  "dateModified": "2026-12-04",
+  "mainEntityOfPage": "https://hiepd5.com/blog/mapskp-for-sketchup-xuat-ban-do-3d-1-click/",
+  "image": "https://hiepd5.com/og-preview.jpg",
+  "keywords": "map sketchup 1 click, mapskp for sketchup, xuất bản đồ 3d sketchup, dữ liệu hiện trạng quy hoạch openstreetmap",
+  "author": {
+    "@type": "Person",
+    "@id": "https://hiepd5.com/#architect",
+    "name": "KTS. Vương Đắc Hiệp",
+    "alternateName": [
+      "Arch. Vuong Dac Hiep",
+      "Vương Đắc Hiệp",
+      "HiepD5"
+    ],
+    "url": "https://hiepd5.com/",
+    "worksFor": {
+      "@type": "Organization",
+      "name": "HD5 Studio"
+    },
+    "sameAs": [
+      "https://www.youtube.com/@HiepD5render",
+      "https://www.facebook.com/vuongdachiep",
+      "https://www.tiktok.com/@hiepd5.com"
+    ]
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "HiepD5.com",
+    "url": "https://hiepd5.com"
+  }
+}</script><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Trang chủ",
+      "item": "https://hiepd5.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog SEO",
+      "item": "https://hiepd5.com/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "MapSKP for SketchUp: Xuất Bản Đồ Hiện Trạng & Khối Đô Thị 3D Chỉ 1 Click",
+      "item": "https://hiepd5.com/blog/mapskp-for-sketchup-xuat-ban-do-3d-1-click/"
+    }
+  ]
+}</script><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "MapSKP for SketchUp xuất được vùng hiện trạng rộng tối đa bao nhiêu và có đúng tỷ lệ 1:1 không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Plugin hỗ trợ quét trực tiếp vùng chọn tiêu chuẩn 600x600m (hoặc mở rộng theo lô quy hoạch), tự động quy đổi tọa độ phẳng ENU với sai số khép lưới 0.0mm để anh em đặt công trình vào đúng tỷ lệ 1:1."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Dữ liệu bản đồ trong MapSKP lấy từ nguồn nào và có hợp lệ bản quyền thương mại không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Lớp dữ liệu nền sử dụng nguồn mở từ © OpenStreetMap contributors theo giấy phép ODbL 1.0 kèm ghi nhận nguồn minh bạch trong plugin và website."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Máy cấu hình tầm trung chạy SketchUp 2017–2026 có bị nặng khi nhập khối đô thị lớn không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "MapSKP tách sẵn Layer/Tag cho từng nhóm (Đường giao thông, Sông hồ, Tòa nhà hiện trạng, Địa hình) nên anh em bật/tắt cực nhẹ, không bị treo viewport như file CAD rời rạc."
+      }
+    }
+  ]
+}</script>
+</head>
+<body class="hd5-theme-editorial">
+  <header id="hdNav" class="hd-nav-wrap"><div class="hd-nav-in"><a class="hd-brand" href="/"><span class="hd-mark" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="12" height="12" stroke="#d4b982" stroke-width="1.6"/><circle cx="8" cy="8" r="2.2" fill="#d4b982"/></svg></span><span>HIỆPD5<span class="brand-sub"> · HD5 STUDIO</span></span></a><nav class="hd-nav-links" aria-label="Điều hướng chính"><a href="/">Trang chủ</a><a href="/plugins/" class="">3 Plugin</a><a href="/workflow/" class="">Workflow 4K</a><a href="/blog/" class="is-primary">Blog</a></nav><div class="hd-nav-act"><div class="bgm-ctl"><button type="button" id="hdBgmBtn" class="bgm-pill" aria-pressed="false" title="Nhạc nền"><span class="bgm-eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="bgm-lbl">Nhạc nền</span></button><button type="button" id="hdBgmNext" class="bgm-next" aria-label="Đổi bản nhạc">01/02</button></div><a class="pill-zalo" href="https://zalo.me/0979591156" target="_blank" rel="noopener noreferrer"><span>Zalo<span class="zalo-sub"> Kỹ thuật</span> →</span></a><button type="button" id="hdBurger" class="burger" aria-expanded="false" aria-controls="hdDrawer" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2 5h14M2 9h14M2 13h14" stroke="#f5f3ee" stroke-width="1.6" stroke-linecap="round"/></svg></button></div></div></header><nav id="hdDrawer" class="mob-drawer" aria-label="Điều hướng di động"><a href="/">Trang chủ</a><a href="/plugins/" class="">3 Plugin</a><a href="/workflow/" class="">Workflow 4K</a><a href="/blog/" class="is-primary">Blog</a></nav>
+  <main class="hd5-article-wrap">
+    <article class="hd5-article">
+      <div class="hd5-breadcrumb">
+        <a href="/">HIỆPD5</a> / <a href="/blog/">Blog SEO</a> / <span>mapskp-for-sketchup-xuat-ban-do-3d-1-click</span>
+      </div>
+      <div class="hd5-meta">
+        <span class="hd5-badge badge-mapskp">MapSKP for SketchUp</span>
+        <span>Từ khóa chính: <code>map sketchup 1 click</code></span>
+        <span>2026-12-04 · 5 phút đọc</span>
+      </div>
+      <h1>MapSKP for SketchUp: Xuất Bản Đồ Hiện Trạng &amp; Khối Đô Thị 3D Chỉ 1 Click</h1>
+      <p class="hd5-lead">Hướng dẫn anh em KTS xuất địa hình 3D, ranh giới đường giao thông và khối công trình hiện trạng 600x600m chuẩn tỷ lệ 1:1 vào SketchUp chỉ trong 45 giây.</p>
+      <div class="hd5-disclosure"><strong>Minh bạch kỹ thuật &amp; nguồn dữ liệu:</strong> Hướng dẫn này được kiểm chứng thực tế trên SketchUp 2017–2026, không gắn link theo dõi ngầm theo quy chuẩn PDPL 91/2025/QH15.</div>
+      <div class="hd5-body">
+        <h2>Nỗi đau quen thuộc khi dựng phối cảnh bao cảnh trong SketchUp</h2>
+<p>Mỗi lần nhận hồ sơ nhà phố, biệt thự hay đồ án quy hoạch, anh em mình thường mất từ <strong>2 đến 4 tiếng</strong> chỉ để chụp màn hình bản đồ vệ tinh, can lại từng nét đường, rồi kéo từng khối hộp nhà hàng xóm cho có bao cảnh. File càng rộng thì nét CAD càng lệch tỷ lệ, đến lúc đổ bóng hay dựng góc flycam nhìn rất giả.</p>
+<p><strong>MapSKP for SketchUp</strong> được mình tự viết từ chính nhu cầu làm nghề thực tế đó: biến toàn bộ quy trình 2 tiếng canh bản đồ thủ công xuống còn <strong>45 giây với 1 cú click</strong>.</p>
+<h2>Quy trình 3 bước xuất bản đồ hiện trạng 3D trong 45 giây</h2>
+<ol>
+<li><strong>Chọn tọa độ khu đất:</strong> Nhập địa điểm hoặc kéo khung chọn <code>600×600m</code> ngay trên cửa sổ plugin tích hợp trong SketchUp (hỗ trợ SketchUp 2017–2026).</li>
+<li><strong>Đồng bộ dữ liệu 3D chuẩn 1:1:</strong> Hệ thống tự đọc chiều cao tầng, mạng lưới đường, vỉa hè, mặt nước từ dữ liệu <code>© OpenStreetMap contributors</code> và dựng thành các Group sạch sẽ trên nền gốc tọa độ <code>0.0mm</code>.</li>
+<li><strong>Tinh chỉnh theo Tag riêng biệt:</strong> Toàn bộ nhà hiện trạng, đường giao thông, cây xanh và cao độ địa hình được phân lớp sẵn để anh em dễ dàng ẩn hiện hoặc đổ vật liệu clay trắng đồng bộ.</li>
+</ol>
+<blockquote><p>Kinh nghiệm thực chiến: Khi làm phương án trình bày chủ đầu tư, anh em để khối bao cảnh của <strong>MapSKP for SketchUp</strong> ở chế độ nét mảnh trắng mờ (Clay), giữ nguyên màu vật liệu ở công trình chính — vừa nhẹ máy vừa nổi bật điểm nhấn thiết kế ngay lập tức.</p></blockquote>
+<h2>So sánh nhanh: Đồ tay truyền thống vs MapSKP for SketchUp</h2>
+<ul>
+<li><strong>Thời gian dựng hiện trạng 600×600m:</strong> Đồ tay mất <code>120–240 phút</code> → <strong>MapSKP</strong> mất <code>~45 giây</code>.</li>
+<li><strong>Độ khớp lưới đường &amp; vỉa hè:</strong> Dễ lệch góc do kéo ảnh nền thủ công → Khớp tọa độ phẳng ENU độ chính xác <code>0.0mm</code>.</li>
+<li><strong>Phân lớp đối tượng (Tags/Layers):</strong> Thường dính cục vào Layer0 → Tách tự động từng nhóm công trình, giao thông, mặt nước.</li>
+<li><strong>Cách trải nghiệm &amp; hỗ trợ:</strong> Xem hướng dẫn cài file <code>.rbz</code> trong 30 giây tại trang chủ và nhắn Zalo KTS. Vương Đắc Hiệp (<code>0979 591 156</code>) khi cần hỗ trợ kỹ thuật.</li>
+</ul>
+<h2>Minh bạch nguồn dữ liệu &amp; bản quyền (Clean-IP)</h2>
+<p>MapSKP for SketchUp là plugin độc lập phát triển bởi <strong>KTS. Vương Đắc Hiệp</strong>, không trực thuộc hay đại diện cho Trimble Inc. / SketchUp. Dữ liệu bản đồ mở tuân thủ ghi nhận bản quyền <strong>© OpenStreetMap contributors (ODbL)</strong>. Anh em xem bản đối chứng 1:1 và hướng dẫn cài đặt chi tiết ngay tại trang chủ <code>/#mapskp</code>.</p>
+      </div>
+      <div class="hd5-cta-box">
+        <div>
+          <strong>Cần hướng dẫn cài đặt hoặc kiểm tra trực tiếp trên file .skp?</strong><br>
+          <span>Mở trục hướng dẫn sản phẩm hoặc nhắn Zalo chính chủ 0979 591 156.</span>
+        </div>
+        <div class="hd5-btn-row">
+          <a class="hd5-btn" href="/#mapskp">Xem MapSKP for SketchUp trên Trang chủ →</a>
+          <a class="hd5-btn is-outline" href="https://zalo.me/0979591156" target="_blank" rel="noopener noreferrer">Nhắn Zalo Hỗ trợ</a>
+        </div>
+      </div>
+      <section class="hd5-faq" aria-label="Câu hỏi thường gặp"><h2>Câu hỏi thường gặp (FAQ)</h2><div class="hd5-faq-item"><h3>MapSKP for SketchUp xuất được vùng hiện trạng rộng tối đa bao nhiêu và có đúng tỷ lệ 1:1 không?</h3><p>Plugin hỗ trợ quét trực tiếp vùng chọn tiêu chuẩn 600x600m (hoặc mở rộng theo lô quy hoạch), tự động quy đổi tọa độ phẳng ENU với sai số khép lưới 0.0mm để anh em đặt công trình vào đúng tỷ lệ 1:1.</p></div><div class="hd5-faq-item"><h3>Dữ liệu bản đồ trong MapSKP lấy từ nguồn nào và có hợp lệ bản quyền thương mại không?</h3><p>Lớp dữ liệu nền sử dụng nguồn mở từ © OpenStreetMap contributors theo giấy phép ODbL 1.0 kèm ghi nhận nguồn minh bạch trong plugin và website.</p></div><div class="hd5-faq-item"><h3>Máy cấu hình tầm trung chạy SketchUp 2017–2026 có bị nặng khi nhập khối đô thị lớn không?</h3><p>MapSKP tách sẵn Layer/Tag cho từng nhóm (Đường giao thông, Sông hồ, Tòa nhà hiện trạng, Địa hình) nên anh em bật/tắt cực nhẹ, không bị treo viewport như file CAD rời rạc.</p></div></section>
+      <section class="hd5-faq" aria-label="Bài viết liên quan"><h2>Bài viết liên quan trong hệ sinh thái HiepD5</h2><ul><li><a href="/blog/higgskp-for-sketchup-render-ai-4k-8k-kien-truc/">HiggSKP for SketchUp: Render AI 4K &amp; 8K Giữ Nguyên Hình Học 1:1 Từ Viewport</a></li><li><a href="/blog/renskp-for-sketchup-workflow-render-ai-0-dong/">RenSKP for SketchUp: Mẹo Render AI 0đ Credit Giữ Đúng Nét Từ File Clay</a></li><li><a href="/blog/workflow-higgsfield-up4k-tvc-kien-truc-4k/">Workflow Higgsfield + Up4K: Biến Ảnh Render SketchUp Thành Video TVC 4K</a></li></ul></section>
+    </article>
+  </main>
+  <footer class="hd5-footer" aria-label="Pháp lý Việt Nam 2026 & Nguồn mở"><div class="hd5-wrap"><div class="foot-cols"><div><div class="hd-brand" style="margin-bottom:10px"><span class="hd-mark" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="12" height="12" stroke="#d4b982" stroke-width="1.6"/><circle cx="8" cy="8" r="2.2" fill="#d4b982"/></svg></span><span>HIỆPD5 · HD5 STUDIO</span></div><p style="margin:0;max-width:34ch;">Không gian làm nghề cá nhân và hệ sinh thái công cụ AI cho SketchUp của KTS. Vương Đắc Hiệp (HD5 Studio).</p></div><div><h4 class="mono foot-h">BỘ PLUGIN SKETCHUP</h4><ul class="foot-list"><li><a href="/mapskp/">MapSKP Hybrid v3.3.0</a></li><li><a href="/higgskp/">HiggSKP VIP v1.0.1</a></li><li><a href="/renskp/">RenSKP Free v3.7.6</a></li><li><a href="/renskp/huong-dan/">Tự học RenSKP 10 phút</a></li></ul></div><div><h4 class="mono foot-h">QUY TRÌNH &amp; TRI THỨC</h4><ul class="foot-list"><li><a href="/">Trang chủ HiepD5.com</a></li><li><a href="/workflow/">Workflow TVC 4K</a></li><li><a href="/plugins/">Tổng hợp 3 Plugin SU</a></li><li><a href="/blog/">Blog SEO thực chiến</a></li><li><a href="https://showcase.hiepd5.com/" target="_blank" rel="noopener noreferrer">Spatial Showcase 3D</a></li></ul></div><div><h4 class="mono foot-h">KẾT NỐI TRỰC TIẾP</h4><ul class="foot-list"><li><a href="https://zalo.me/0979591156" target="_blank" rel="noopener noreferrer">Zalo: 0979 591 156</a></li><li><a href="mailto:kts.vuongdachiep@gmail.com">kts.vuongdachiep@gmail.com</a></li><li><a href="https://www.youtube.com/@HiepD5render" target="_blank" rel="noopener noreferrer">YouTube @HiepD5render</a></li><li><a href="/en/">English Homepage (/en/)</a></li></ul></div></div><div class="legal-box"><div><strong>Minh bạch sở hữu trí tuệ (Clean-IP):</strong> Các công cụ <em>RenSKP Free for SketchUp</em>, <em>MapSKP for SketchUp</em> và <em>HiggSKP for SketchUp</em> do <strong>KTS. Vương Đắc Hiệp (HD5 Studio)</strong> phát triển độc lập, không trực thuộc Trimble Inc. / SketchUp hay Google LLC. Lớp dữ liệu bản đồ sử dụng <strong>&copy; OpenStreetMap contributors (ODbL)</strong>.</div><div><strong>Bảo vệ dữ liệu cá nhân (PDPL 91/2025/QH15 — hiệu lực 01/01/2026):</strong> Trang tĩnh không cài cookie theo dõi hành vi ngầm; mọi đăng ký nhận file hoặc hỗ trợ đều cần chủ động đồng ý (opt-in). Liên hệ: <a href="mailto:kts.vuongdachiep@gmail.com">kts.vuongdachiep@gmail.com</a> · Zalo: 0979 591 156.</div></div></div></footer><script src="/home-v14/bgm-sync.js" defer></script>
+</body>
+</html>
