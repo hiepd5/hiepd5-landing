@@ -344,6 +344,8 @@ a.btn, a.btn:visited { color: var(--on-accent); }
   left: 0;
   right: 0;
   z-index: 119;
+  max-height: calc(100svh - var(--nav-h));
+  overflow-y: auto;
   background: var(--bg-paper);
   color: var(--ink);
   border-bottom: 1px solid var(--line-strong);
@@ -353,7 +355,7 @@ a.btn, a.btn:visited { color: var(--on-accent); }
   box-shadow: 0 22px 48px rgba(42, 39, 37, 0.14);
 }
 .hd5-drawer.is-open { display: flex; }
-.hd5-drawer a {
+.hd5-drawer > a {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -363,7 +365,7 @@ a.btn, a.btn:visited { color: var(--on-accent); }
   font-weight: 500;
   color: var(--ink);
 }
-.hd5-drawer a.is-active { font-weight: 600; color: var(--accent-ink); }
+.hd5-drawer > a.is-active { font-weight: 600; color: var(--accent-ink); }
 .hd5-drawer .hd5-drawer-cta {
   margin-top: 12px;
   border: 0;
@@ -374,6 +376,23 @@ a.btn, a.btn:visited { color: var(--on-accent); }
   color: var(--ink-inv);
   font-weight: 600;
 }
+.hd5-drawer-channels {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 18px;
+  margin-top: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.hd5-drawer-channels a {
+  padding: 4px 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.hd5-drawer-channels a:hover { color: var(--accent-ink); }
 @media (max-width: 819px) {
   .hd5-nav-links, .hd5-nav-desktop-act { display: none; }
   .hd5-burger { display: inline-flex; }

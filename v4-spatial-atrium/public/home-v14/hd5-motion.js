@@ -35,7 +35,8 @@
   var nav = document.getElementById('hdNav');
   var burger = document.getElementById('hdBurger');
   var drawer = document.getElementById('hdDrawer');
-  if (burger && drawer) {
+  if (burger && drawer && burger.getAttribute('data-drawer-bound') !== '1') {
+    burger.setAttribute('data-drawer-bound', '1');
     burger.addEventListener('click', function () {
       var isOpen = drawer.classList.toggle('is-open');
       burger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
