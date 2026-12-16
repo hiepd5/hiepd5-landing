@@ -173,6 +173,30 @@
       "width": 2400,
       "height": 700,
       "kb": 23.45
+    },
+    "hotel-04.webp": {
+      "source": "fallback",
+      "width": 1920,
+      "height": 1080,
+      "kb": 525.79
+    },
+    "p2_22_oculus_ai.webp": {
+      "source": "fallback",
+      "width": 1920,
+      "height": 1086,
+      "kb": 398.98
+    },
+    "p2_23_oval_ai.webp": {
+      "source": "fallback",
+      "width": 1920,
+      "height": 1086,
+      "kb": 382.91
+    },
+    "p2_17_skyline_gold.webp": {
+      "source": "fallback",
+      "width": 1920,
+      "height": 1086,
+      "kb": 376.42
     }
   },
   "hero_has_video": true,
@@ -222,7 +246,7 @@
     {
       "id": "02",
       "src": "/home-v14/media/bgm-02-felt-piano.mp3",
-      "title": "Monograph · Felt Piano",
+      "title": "Felt Piano",
       "kb": 516.17,
       "source": "clean_ip_library"
     }

@@ -5,7 +5,7 @@
   var SESS_KEY='hd5_bgm_session_v1';
   var TRACKS=[
     {id:'01',src:'/home-v14/media/bgm-01-spatial-cinema.mp3',title:'Spatial Cinema · Cello & Piano'},
-    {id:'02',src:'/home-v14/media/bgm-02-felt-piano.mp3',title:'Monograph · Felt Piano'}
+    {id:'02',src:'/home-v14/media/bgm-02-felt-piano.mp3',title:'Felt Piano'}
   ];
   var TARGET_VOL=0.18, FADE_MS=1600;
 

@@ -21,14 +21,34 @@
     });
   });
 
+  /* Load the private video embed only after an explicit click. */
+  document.querySelectorAll('.yt-lite').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var vid = btn.getAttribute('data-yt-id');
+      if (!vid) return;
+      var wrap = btn.parentElement;
+      if (!wrap) return;
+      var ifr = document.createElement('iframe');
+      ifr.className = 'yt-frame';
+      ifr.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(vid) + '?autoplay=1&rel=0';
+      ifr.title = btn.getAttribute('data-yt-title') || 'Video hướng dẫn HD5 Studio';
+      ifr.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+      ifr.setAttribute('allowfullscreen', '');
+      wrap.innerHTML = '';
+      wrap.appendChild(ifr);
+    });
+  });
+
   /* 2. Image fallback helper */
   document.querySelectorAll('img[data-fb]').forEach(function (img) {
-    img.addEventListener('error', function () {
+    function useFallback() {
       var fb = img.getAttribute('data-fb');
       if (fb && img.getAttribute('src') !== fb) {
         img.setAttribute('src', fb);
       }
-    });
+    }
+    img.addEventListener('error', useFallback, { once: true });
+    if (img.complete && !img.naturalWidth) useFallback();
   });
 
   /* 3. Mobile Drawer */
@@ -151,6 +171,9 @@
     var lenis = null;
     if (typeof window.Lenis === 'function') {
       lenis = new window.Lenis({ duration: 1.05, smoothWheel: true });
+      document.addEventListener('hd5:cinema', function (ev) {
+        if (ev.detail) lenis.stop(); else lenis.start();
+      });
       lenis.on('scroll', ScrollTrigger.update);
       gsap.ticker.add(function (t) {
         lenis.raf(t * 1000);

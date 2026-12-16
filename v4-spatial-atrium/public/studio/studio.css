@@ -1179,7 +1179,30 @@ table.spec-table th.is-hl { color: var(--c-accent); }
   padding-top: 20px;
   border-top: 1px solid var(--line-strong);
 }
-.cmp-stage { border: 1px solid var(--line-strong); background: var(--bg-charcoal); border-radius: 12px; overflow: hidden; }
+/* Match the interactive divider and brand on the front page. */
+.st-main { background: var(--bg-paper); }
+.st-main .cmp, .st-main .cmp-stage { border: 0; border-radius: 0; overflow: hidden; }
+.st-main .cmp-stage { background: var(--bg-charcoal); }
+.st-main .cmp-line, .st-main .cmp-handle { background: var(--bg-paper); }
+.st-main .cmp-handle { color: var(--ink); width: 50px; height: 50px; font: 400 23px var(--font); border: 0; box-shadow: 0 2px 22px #0004; }
+.st-main .cmp-badge { background: #161512cf; color: white; border: 0; border-radius: 0; font: 400 12px var(--font); top: 18px; padding: 8px 14px; }
+.st-main .cmp-badge.is-after { right: 18px; }
+.st-main .cmp-badge.is-before { left: 18px; }
+.st-main .cmp-stage.is-holding .is-after { visibility: hidden; }
+.st-main .cmp-stage:focus-within { outline: 3px solid var(--accent); outline-offset: -3px; }
+body:has(.st-main) { --nav-h:70px; }
+body:has(.st-main) .hd5-nav { background: var(--bg-paper); }
+body:has(.st-main) .hd5-brand { font-size: 16px; letter-spacing: .155em; }
+body:has(.st-main) .hd5-mark svg { width: 32px; height: 32px; }
+@media(min-width:1000px) {
+  body:has(.st-main) .hd5-nav-links { position: absolute; left: 50%; transform: translateX(-50%); gap: 34px; font-weight: 400; }
+  body:has(.st-main) .hd5-nav-cta { padding: 9px 21px; }
+  body:has(.st-main) .hd5-lang { font-size: 13px; border: none; }
+}
+@media(max-width:640px) {
+ .st-main .cmp-stage { aspect-ratio: 1.04; }
+ .st-main .cmp-badge { padding: 6px 9px; }
+}
 .cmp-controls { background: var(--bg-paper); border-top: 1px solid var(--line); padding: 10px 14px; }
 .cmp-hold {
   background: var(--bg-stone); color: var(--ink); border: 1px solid var(--line-strong); border-radius: 999px;
