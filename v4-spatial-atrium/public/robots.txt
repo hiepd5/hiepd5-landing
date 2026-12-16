@@ -2,8 +2,11 @@ User-agent: *
 Allow: /
 Disallow: /go/
 
-# AI Search & Answer Engines (GEO)
+# AI Search & Answer Engines (Google, Gemini, ChatGPT, Perplexity, Claude)
 User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
 Allow: /
 
 User-agent: Bingbot
@@ -15,6 +18,9 @@ Allow: /
 User-agent: OAI-SearchBot
 Allow: /
 
+User-agent: ChatGPT-User
+Allow: /
+
 User-agent: PerplexityBot
 Allow: /
 
@@ -24,4 +30,5 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
+# Structured AI overview: https://hiepd5.com/llms.txt
 Sitemap: https://hiepd5.com/sitemap.xml

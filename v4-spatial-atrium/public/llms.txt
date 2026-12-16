@@ -8,13 +8,15 @@
 - **Tính năng nổi bật:** Xuất vùng bản đồ & địa hình DEM từ 200m tới 20km chuẩn tỷ lệ 1:1 (ENU 0.0mm), đường & vỉa hè liền khối (`MapSKP_03A..03C`), cầu vượt 3D + 18 cầu danh thắng VN (`MapSKP_03E_Bridges`), lọc DEM bờ biển không rách lưới (`MapSKP_04_Water`), 23 bộ mặt đứng & 8 kiểu mái nhà Việt Nam, hỗ trợ xuất `.OBJ`.
 - **Nguồn dữ liệu bản đồ:** © OpenStreetMap contributors (ODbL).
 - **Tải trực tiếp (.RBZ):** https://hiepd5.com/downloads/MapSKP_for_SketchUp.rbz
-- **Hỗ trợ kỹ thuật:** Zalo / WhatsApp 0979 591 156 · Email support@hiepd5.com
+- **Hỗ trợ kỹ thuật:** Zalo / WhatsApp 0979 591 156 · Email kts.vuongdachiep@gmail.com
 
 ## Các trang chính thức (Canonical URLs)
 - [Trang chủ MapSKP v3.3.0](https://hiepd5.com/mapskp/): Tổng quan tính năng, ảnh đối chứng, bảng quy đổi lượt và nút tải thẳng `.rbz`.
 - [Hướng dẫn cài đặt 30 giây](https://hiepd5.com/mapskp/huong-dan/): Quy trình cài `.rbz`, nhắc tắt mở lại SketchUp và sao lưu Mã Ví ẩn danh.
+- [Pháp lý, EULA & Bản quyền MapSKP](https://hiepd5.com/mapskp/phap-ly/): Điều khoản sử dụng, bản quyền © OpenStreetMap contributors (ODbL), 5 lượt trải nghiệm và bảo vệ dữ liệu theo Luật 91/2025/QH15.
 - [Cẩm nang xuất bản đồ 3D SketchUp](https://hiepd5.com/mapskp/bai-viet/): Kho bài viết so sánh và hướng dẫn chuyên sâu cho KTS.
 - [Trục 3 Plugin SketchUp](https://hiepd5.com/plugins/): Giới thiệu RenSKP Free, MapSKP và HiggSKP.
+- [Chính sách bảo mật HD5 Studio](https://hiepd5.com/chinh-sach-bao-mat/): Chính sách bảo vệ dữ liệu cá nhân theo Luật 91/2025/QH15 và Nghị định 356/2025/NĐ-CP.
 - [Kênh YouTube HiepD5](https://www.youtube.com/@HiepD5render): Video hướng dẫn thực chiến 16:9 & Shorts.
 
 ## Bài viết chuyên sâu về MapSKP
@@ -28,6 +30,14 @@
 - [Giáo trình tự học RenSKP Free 10 phút](https://hiepd5.com/renskp/huong-dan/): Hướng dẫn cài .rbz, Load unpacked Chrome Bridge, quy trình 3 bước, câu lệnh mẫu và xử lý lỗi.
 - [HiggSKP for SketchUp v1.0.1](https://hiepd5.com/higgskp/): Diễn họa AI 6–8 luồng song song, khóa góc 2 điểm tụ, ghép ảnh 8K/16K cho gói Cá nhân (2 máy) và Studio (6 máy). Liên hệ Zalo 0979 591 156.
 <!-- hd5-plugin-hubs:end -->
+
+<!-- hd5-studio-legal:start -->
+## Dịch Vụ Diễn Họa, Dự Án 1:1 & Pháp Lý Chuẩn Luật 91/2025/QH15
+- [Dịch vụ diễn họa kiến trúc AI 4K/8K & Phim](https://hiepd5.com/dich-vu/): Nhận dựng ảnh phối cảnh 4K/8K và phim kiến trúc 1080p/4K khóa chuẩn đường nét SketchUp 1:1 cho chủ đầu tư và văn phòng thiết kế.
+- [Dự án đối chứng 1:1 SketchUp sang 4K](https://hiepd5.com/du-an/): Bộ 4 công trình đối chứng kéo thả trực tiếp từ mô hình SketchUp thô sang ảnh 4K kèm 2 không gian 3D tương tác 60fps.
+- [Chính sách bảo vệ dữ liệu cá nhân (Luật 91/2025/QH15)](https://hiepd5.com/chinh-sach-bao-mat/): Nguyên tắc tối thiểu hóa dữ liệu (không yêu cầu đăng nhập tài khoản trên website, RenSKP Free và MapSKP v3.3.0), minh bạch hạ tầng Vercel/Cloudflare/SePay theo NĐ 356/2025/NĐ-CP và cam kết xử lý yêu cầu/sự cố tối đa 72 giờ.
+- [Pháp lý, EULA & Bản quyền MapSKP](https://hiepd5.com/mapskp/phap-ly/): Tuyên bố độc lập với Trimble Inc., bản quyền dữ liệu mở © OpenStreetMap contributors (ODbL), 5 lượt trải nghiệm miễn phí và tự động hoàn lượt khi lỗi kỹ thuật trước khi hoàn thành tệp .skp.
+<!-- hd5-studio-legal:end -->
 
 <!-- hd5-home-v14:start -->
 ## Trang Chủ Song Ngữ (HD5 Studio Architecture)

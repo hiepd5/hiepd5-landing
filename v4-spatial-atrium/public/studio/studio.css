@@ -1179,6 +1179,70 @@ table.spec-table th.is-hl { color: var(--c-accent); }
   padding-top: 20px;
   border-top: 1px solid var(--line-strong);
 }
+/* Legal & Policy Editorial Layout */
+.st-tldr {
+  background: var(--bg-stone);
+  border-left: 3px solid var(--accent-ink);
+  border-radius: 0 12px 12px 0;
+  padding: 18px 22px;
+  margin-top: 22px;
+}
+.st-tldr strong { display: block; margin-bottom: 6px; font-size: 14px; color: var(--ink); letter-spacing: 0.02em; }
+.st-tldr p { margin: 0; font-size: 14.5px; color: var(--ink); line-height: 1.65; }
+.st-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.st-toc a {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-paper);
+  color: var(--ink);
+  text-decoration: none;
+}
+.st-toc a:hover { border-color: var(--accent-ink); color: var(--accent-ink); }
+.st-legal-block {
+  background: var(--bg-paper);
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  padding: 26px 28px;
+  margin-top: 20px;
+}
+.st-legal-block h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(21px, 2.5vw, 28px);
+  line-height: 1.2;
+  margin: 0 0 12px;
+  color: var(--ink);
+}
+.st-legal-block p { margin: 0 0 12px; font-size: 15px; line-height: 1.72; color: var(--ink); }
+.st-legal-block p:last-child { margin-bottom: 0; }
+.st-legal-list {
+  margin: 10px 0 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14.8px;
+  line-height: 1.68;
+  color: var(--ink);
+}
+.st-legal-list li strong { color: var(--ink); }
+.st-legal-meta {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-top: 12px;
+}
+@media (max-width: 640px) {
+  .st-legal-block { padding: 20px 18px; }
+}
 /* Match the interactive divider and brand on the front page. */
 .st-main { background: var(--bg-paper); }
 .st-main .cmp, .st-main .cmp-stage { border: 0; border-radius: 0; overflow: hidden; }

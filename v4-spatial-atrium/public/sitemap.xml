@@ -2,37 +2,37 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://hiepd5.com/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://hiepd5.com/en/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://hiepd5.com/mapskp/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://hiepd5.com/dich-vu/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://hiepd5.com/du-an/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://hiepd5.com/higgskp/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://hiepd5.com/renskp/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
@@ -42,7 +42,7 @@
   </url>
   <url>
     <loc>https://hiepd5.com/mapskp/huong-dan/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
@@ -52,32 +52,32 @@
   </url>
   <url>
     <loc>https://hiepd5.com/renskp/huong-dan/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://hiepd5.com/du-an/quan-the-thap-ven-song/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://hiepd5.com/du-an/sanh-gieng-troi-oval/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://hiepd5.com/du-an/thap-doi-cau-oculus/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://hiepd5.com/du-an/thap-thuong-mai-cau-di-bo/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://hiepd5.com/mapskp/bai-viet/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
@@ -114,5 +114,15 @@
     <loc>https://hiepd5.com/blog/workflow-higgsfield-up4k-tvc-kien-truc-4k/</loc>
     <lastmod>2026-12-04</lastmod>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hiepd5.com/mapskp/phap-ly/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://hiepd5.com/chinh-sach-bao-mat/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.7</priority>
   </url>
 </urlset>
